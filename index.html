@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Khushali Chemicals Jaipur — Chemical Concentrates, Bottles & Formulations</title>
     <meta name="description" content="Khushali Chemicals, Jaipur — Founded by Rohit Sambhawani. High yield ready cleaning concentrates, packaging bottles, and formulation training. Pan-India supply.">
+    <meta name="theme-color" content="#DB225C">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FEF479'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23DB225C' stroke-width='4'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23DB225C'%3EKC%3C/text%3E%3C/svg%3E">
 
     <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2234,6 +2236,1276 @@
             }
         }
 
+        /* ===================================================================
+           ===== APPLE-STYLE MOTION, GLASS & CHOREOGRAPHY SYSTEM =====
+           =================================================================== */
+        :root {
+            --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-apple-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-apple-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
+            --glass-surface: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(24, 24, 27, 0.08);
+        }
+
+        /* Use clip so sticky header & parallax work smoothly without scrollbars */
+        html, body {
+            overflow-x: clip;
+        }
+
+        /* Smooth custom scrollbar tint */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-page);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(219, 34, 92, 0.25);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(219, 34, 92, 0.45);
+        }
+
+        /* ----- 1. Frosted Glass Sticky Header + Scroll Progress Hairline ----- */
+        .sticky-nav-shell {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(231, 227, 216, 0.8);
+            transition: background 0.4s var(--ease-apple),
+                        box-shadow 0.4s var(--ease-apple),
+                        border-color 0.4s var(--ease-apple);
+        }
+
+        .sticky-nav-shell.is-scrolled {
+            background: var(--glass-surface);
+            border-bottom-color: var(--glass-border);
+            box-shadow: 0 12px 34px rgba(24, 24, 27, 0.08);
+        }
+
+        .sticky-nav-shell .header-wrapper,
+        .sticky-nav-shell .tab-bar-container {
+            background: transparent;
+        }
+
+        .sticky-nav-shell .navbar {
+            transition: padding 0.4s var(--ease-apple);
+        }
+
+        .sticky-nav-shell.is-scrolled .navbar {
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        .brand-avatar-box img {
+            transition: transform 0.55s var(--ease-apple-pop);
+        }
+        .brand-logo-wrap:hover .brand-avatar-box img {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .scroll-progress-track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: transparent;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .scroll-progress-bar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--logo-magenta) 0%, #F59E0B 55%, var(--logo-cyan) 100%);
+            transform-origin: left center;
+            transform: scaleX(0);
+            will-change: transform;
+        }
+
+        /* ----- 2. Single-Row Desktop Tab Bar with Morphing Apple Glider ----- */
+        @media (min-width: 1024px) {
+            .tab-bar {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: nowrap;
+                gap: 2px;
+                padding: 5px;
+                margin: 6px auto 10px;
+                border-radius: var(--radius-full);
+                background: rgba(244, 241, 234, 0.85);
+                border: 1px solid rgba(231, 227, 216, 0.9);
+                box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.04);
+                overflow-x: visible;
+            }
+            .tab-bar-container .container {
+                display: flex;
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1023px) {
+            .tab-bar {
+                position: relative;
+                flex-wrap: nowrap;
+                padding: 6px;
+                gap: 4px;
+            }
+        }
+
+        .tab-glider {
+            position: absolute;
+            top: 5px;
+            left: 0;
+            height: calc(100% - 10px);
+            width: 0;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--logo-magenta) 0%, #C81D52 100%);
+            box-shadow: 0 6px 18px rgba(219, 34, 92, 0.28),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.5s var(--ease-apple-expo),
+                        width 0.5s var(--ease-apple-expo),
+                        opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            will-change: transform, width;
+        }
+
+        .tab-btn {
+            position: relative;
+            z-index: 1;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            background: transparent !important;
+            box-shadow: none !important;
+            transition: color 0.35s var(--ease-apple),
+                        transform 0.25s var(--ease-apple-pop);
+        }
+
+        @media (min-width: 1024px) and (max-width: 1200px) {
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 0.81rem;
+            }
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--text-heading);
+            transform: translateY(-1px);
+        }
+
+        .tab-btn.active {
+            color: #FFFFFF !important;
+        }
+
+        .tab-btn.active i {
+            color: var(--logo-yellow-bg) !important;
+            transform: scale(1.08);
+        }
+
+        .tab-btn i {
+            transition: color 0.35s var(--ease-apple),
+                        transform 0.4s var(--ease-apple-pop);
+        }
+
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        .tab-btn:focus:not(:focus-visible),
+        .calc-mode-btn:focus:not(:focus-visible),
+        .btn:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .tab-btn:focus-visible,
+        .calc-mode-btn:focus-visible {
+            outline: 2px solid var(--logo-magenta);
+            outline-offset: 2px;
+        }
+
+        /* Fallback active pill before JS initializes glider */
+        .tab-bar:not(.glider-ready) .tab-btn.active {
+            background: var(--logo-magenta) !important;
+            box-shadow: 0 4px 14px rgba(219, 34, 92, 0.25) !important;
+        }
+
+        /* ----- 3. Cinematic Tab Panel Transitions ----- */
+        .tab-panel {
+            opacity: 0;
+            transform: translateY(24px) scale(0.985);
+            transform-origin: center top;
+            animation: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            opacity: 1;
+            transform: none;
+            animation: applePanelEnter 0.65s var(--ease-apple-expo) backwards;
+        }
+
+        .tab-panel.is-leaving {
+            display: block;
+            opacity: 0;
+            transform: translateY(-10px) scale(0.99);
+            filter: blur(4px);
+            transition: opacity 0.2s var(--ease-apple),
+                        transform 0.2s var(--ease-apple),
+                        filter 0.2s var(--ease-apple);
+            pointer-events: none;
+        }
+
+        @keyframes applePanelEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(26px) scale(0.986);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* ----- 4. Hero Keynote Choreography & Ambient Aurora ----- */
+        .hero-banner {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: linear-gradient(135deg, #FFFDE8 0%, #FFFBE0 55%, #FFF4F7 100%);
+            transition: box-shadow 0.5s var(--ease-apple);
+        }
+
+        .hero-banner > *:not(.hero-ambient) {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-ambient {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.45;
+            will-change: transform;
+        }
+
+        .hero-orb-1 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(254, 240, 100, 0.9), transparent 70%);
+            top: -110px;
+            left: -80px;
+            animation: orbDriftA 11s ease-in-out infinite alternate;
+        }
+
+        .hero-orb-2 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(219, 34, 92, 0.22), transparent 70%);
+            bottom: -120px;
+            right: -60px;
+            animation: orbDriftB 13s ease-in-out infinite alternate;
+        }
+
+        .hero-orb-3 {
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.16), transparent 70%);
+            top: 30%;
+            right: 36%;
+            animation: orbDriftC 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbDriftA {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(38px, 28px, 0) scale(1.12); }
+        }
+        @keyframes orbDriftB {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(-44px, -24px, 0) scale(1.08); }
+        }
+        @keyframes orbDriftC {
+            from { transform: translate3d(0, 0, 0) scale(0.95); }
+            to { transform: translate3d(26px, -30px, 0) scale(1.14); }
+        }
+
+        .hero-copy-col {
+            will-change: transform, opacity;
+        }
+
+        /* Hero staggered keynote entrance */
+        .tab-panel.active .hero-kicker {
+            animation: heroKeynoteUp 0.7s var(--ease-apple-expo) 0.05s both;
+        }
+        .tab-panel.active .hero-title {
+            animation: heroKeynoteUp 0.85s var(--ease-apple-expo) 0.14s both;
+        }
+        .tab-panel.active .hero-desc {
+            animation: heroKeynoteUp 0.8s var(--ease-apple-expo) 0.25s both;
+        }
+        .tab-panel.active .hero-btns-row {
+            animation: heroKeynoteUp 0.8s var(--ease-apple-expo) 0.34s both;
+        }
+        .tab-panel.active .hero-logo-card {
+            animation: heroVisualReveal 1s var(--ease-apple-expo) 0.2s backwards;
+        }
+
+        @keyframes heroKeynoteUp {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 28px, 0);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes heroVisualReveal {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 32px, 0) scale(0.9);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* Clean floating hero showcase card (blended yellow tone, softer border) */
+        .hero-logo-card {
+            background: rgba(254, 244, 121, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 28px;
+            padding: 18px;
+            box-shadow: 0 24px 60px rgba(219, 34, 92, 0.12),
+                        0 8px 20px rgba(24, 24, 27, 0.06),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            will-change: transform;
+        }
+
+        .hero-logo-card img {
+            border-radius: 18px;
+            animation: gentleFloat 5.5s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* Keep hero CTAs cleaner on desktop */
+        .hero-btns-row .btn {
+            padding: 11px 20px;
+            font-size: 0.88rem;
+        }
+
+        /* ----- 5. Scroll-Triggered Stagger Reveals (All 7 Tabs) ----- */
+        .reveal-item {
+            opacity: 0;
+            transform: translate3d(0, 28px, 0) scale(0.975);
+            transition: opacity 0.75s var(--ease-apple-expo),
+                        transform 0.8s var(--ease-apple-expo),
+                        box-shadow 0.35s var(--ease-apple),
+                        border-color 0.35s var(--ease-apple);
+            transition-delay: var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+
+        .reveal-item.reveal-soft {
+            transform: translate3d(0, 18px, 0);
+        }
+
+        .reveal-item.is-revealed {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* After reveal finishes, drop delay so hover interactions feel instant */
+        .reveal-item.reveal-done {
+            transition-delay: 0ms !important;
+            will-change: auto;
+        }
+
+        /* Subtle table row cascade in Price List tab */
+        .aesthetic-table tbody tr {
+            transition: background-color 0.25s ease,
+                        transform 0.3s var(--ease-apple);
+        }
+        .aesthetic-table tbody tr.row-reveal {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .aesthetic-table tbody tr.row-reveal.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.45s var(--ease-apple-expo),
+                        transform 0.45s var(--ease-apple-expo),
+                        background-color 0.25s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        .aesthetic-table tbody tr:hover {
+            background-color: rgba(254, 244, 121, 0.22);
+        }
+
+        /* ----- 6. Apple 3D Tilt + Specular Light Glare ----- */
+        .tilt-card {
+            position: relative;
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .tilt-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(
+                360px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 255, 255, 0.42),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 4;
+        }
+
+        .tilt-card.is-tilting::after {
+            opacity: 1;
+        }
+
+        /* Elevated hover lift on product/bottle/team/SOP cards */
+        .stat-card:hover,
+        .product-card:hover,
+        .bottle-card:hover,
+        .team-card:hover,
+        .sop-card:hover,
+        .profit-stat-card:hover {
+            box-shadow: 0 20px 44px rgba(24, 24, 27, 0.09),
+                        0 8px 20px rgba(219, 34, 92, 0.08);
+        }
+
+        .product-photo-frame img,
+        .bottle-photo-frame img,
+        .team-avatar-ring img,
+        .owner-avatar-frame img {
+            transition: transform 0.65s var(--ease-apple-expo);
+            cursor: zoom-in;
+        }
+
+        .product-card:hover .product-photo-frame img,
+        .bottle-card:hover .bottle-photo-frame img {
+            transform: scale(1.06);
+        }
+
+        .team-card:hover .team-avatar-ring img {
+            transform: scale(1.07);
+        }
+
+        /* ----- 7. Glossy Sheen Sweep & Tactile Spring Buttons ----- */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s var(--ease-apple-pop),
+                        box-shadow 0.35s var(--ease-apple),
+                        background 0.28s ease,
+                        color 0.28s ease,
+                        border-color 0.28s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.96) !important;
+            transition-duration: 0.1s;
+        }
+
+        .btn-magenta::before,
+        .btn-yellow::before,
+        .wa-float::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.36) 50%,
+                transparent 100%
+            );
+            transform: skewX(-22deg);
+            transition: left 0.75s var(--ease-apple);
+            pointer-events: none;
+        }
+
+        .btn-magenta:hover::before,
+        .btn-yellow:hover::before,
+        .wa-float:hover::before {
+            left: 150%;
+        }
+
+        .btn-magenta:hover,
+        .btn-yellow:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(24, 24, 27, 0.06);
+        }
+
+        /* ----- 8. Apple Segmented Toggle in Calculator ----- */
+        .calc-mode-toggle {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-mode-glider {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            height: calc(100% - 8px);
+            width: 0;
+            border-radius: var(--radius-full);
+            background: var(--logo-magenta);
+            box-shadow: 0 4px 12px rgba(219, 34, 92, 0.26);
+            transition: transform 0.42s var(--ease-apple-expo),
+                        width 0.42s var(--ease-apple-expo);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .calc-mode-btn {
+            position: relative;
+            z-index: 1;
+            background: transparent !important;
+            box-shadow: none !important;
+            transition: color 0.3s var(--ease-apple),
+                        transform 0.2s var(--ease-apple-pop);
+        }
+
+        .calc-mode-btn.active {
+            color: #FFFFFF !important;
+        }
+
+        .calc-mode-toggle:not(.glider-ready) .calc-mode-btn.active {
+            background: var(--logo-magenta) !important;
+        }
+
+        .calc-preset-chip,
+        .sop-filter-btn,
+        .sop-pill-btn {
+            transition: transform 0.25s var(--ease-apple-pop),
+                        background 0.25s ease,
+                        color 0.25s ease,
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .calc-preset-chip:hover,
+        .sop-filter-btn:hover,
+        .sop-pill-btn:hover {
+            transform: translateY(-1.5px);
+        }
+
+        .calc-preset-chip:active,
+        .sop-filter-btn:active,
+        .sop-pill-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Value pop animation on live calculation update */
+        .calc-value-pop {
+            animation: appleMetricPop 0.38s var(--ease-apple-pop);
+        }
+
+        @keyframes appleMetricPop {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.06); color: var(--logo-magenta); }
+            100% { transform: scale(1); }
+        }
+
+        /* Smooth SOP card entrance when filtering */
+        .sop-card.sop-pop-in {
+            animation: sopCardArrive 0.55s var(--ease-apple-expo) both;
+            animation-delay: var(--sop-delay, 0ms);
+        }
+
+        @keyframes sopCardArrive {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 22px, 0) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        /* ----- 9. Mobile Drawer Frosted Glass + Item Cascade ----- */
+        .mobile-nav-backdrop {
+            background: rgba(24, 24, 27, 0.42);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: opacity 0.35s var(--ease-apple), visibility 0.35s var(--ease-apple);
+        }
+
+        .mobile-nav-drawer {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            transition: transform 0.48s var(--ease-apple-expo);
+        }
+
+        .mobile-nav-drawer .mobile-nav-item {
+            opacity: 0;
+            transform: translateX(-18px);
+            transition: opacity 0.4s var(--ease-apple),
+                        transform 0.45s var(--ease-apple-expo),
+                        background 0.25s ease,
+                        color 0.25s ease;
+        }
+
+        .mobile-nav-drawer.open .mobile-nav-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .mobile-nav-drawer.open .mobile-nav-item:nth-child(1) { transition-delay: 0.05s; }
+        .mobile-nav-drawer.open .mobile-nav-item:nth-child(2) { transition-delay: 0.09s; }
+        .mobile-nav-drawer.open .mobile-nav-item:nth-child(3) { transition-delay: 0.13s; }
+        .mobile-nav-drawer.open .mobile-nav-item:nth-child(4) { transition-delay: 0.17s; }
+        .mobile-nav-drawer.open .mobile-nav-item:nth-child(5) { transition-delay: 0.21s; }
+        .mobile-nav-drawer.open .mobile-nav-item:nth-child(6) { transition-delay: 0.25s; }
+        .mobile-nav-drawer.open .mobile-nav-item:nth-child(7) { transition-delay: 0.29s; }
+
+        /* ----- 10. Smart Floating WhatsApp FAB ----- */
+        .wa-float {
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.36);
+            transition: transform 0.4s var(--ease-apple-pop),
+                        box-shadow 0.4s var(--ease-apple),
+                        opacity 0.35s var(--ease-apple);
+            animation: waPulseRing 3.2s ease-out infinite;
+        }
+
+        .wa-float.is-hidden-near-footer {
+            opacity: 0;
+            transform: translateY(20px) scale(0.88);
+            pointer-events: none;
+        }
+
+        @keyframes waPulseRing {
+            0% { box-shadow: 0 10px 28px rgba(37, 211, 102, 0.36), 0 0 0 0 rgba(37, 211, 102, 0.45); }
+            70% { box-shadow: 0 10px 28px rgba(37, 211, 102, 0.36), 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 10px 28px rgba(37, 211, 102, 0.36), 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Compact icon-only circular FAB on mobile so it never covers buttons/text */
+        @media (max-width: 768px) {
+            .wa-float {
+                width: 52px;
+                height: 52px;
+                padding: 0;
+                justify-content: center;
+                bottom: 18px;
+                right: 16px;
+            }
+            .wa-float span {
+                display: none;
+            }
+            .wa-float i {
+                font-size: 1.55rem !important;
+            }
+            .hero-orb {
+                filter: blur(42px);
+                opacity: 0.38;
+            }
+        }
+
+        /* ----- 11. Apple Frosted-Glass Image Lightbox ----- */
+        .apple-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(15, 15, 18, 0.68);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.32s var(--ease-apple),
+                        visibility 0.32s var(--ease-apple);
+        }
+
+        .apple-lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .apple-lightbox-inner {
+            position: relative;
+            max-width: min(92vw, 720px);
+            max-height: 88vh;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 26px;
+            padding: 16px;
+            box-shadow: 0 36px 90px rgba(0, 0, 0, 0.42);
+            transform: scale(0.88) translateY(20px);
+            transition: transform 0.48s var(--ease-apple-expo);
+            text-align: center;
+        }
+
+        .apple-lightbox.open .apple-lightbox-inner {
+            transform: scale(1) translateY(0);
+        }
+
+        .apple-lightbox-inner img {
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 18px;
+            object-fit: contain;
+            background: #FAF9F5;
+        }
+
+        .apple-lightbox-caption {
+            margin-top: 12px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-heading);
+        }
+
+        .apple-lightbox-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: #FFFFFF;
+            color: var(--text-heading);
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.28s var(--ease-apple-pop), background 0.25s ease;
+        }
+
+        .apple-lightbox-close:hover {
+            transform: scale(1.1) rotate(90deg);
+            background: var(--logo-magenta);
+            color: #FFFFFF;
+        }
+
+        /* Respect user reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal-item,
+            .aesthetic-table tbody tr.row-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .hero-orb {
+                display: none;
+            }
+        }
+
+        /* ===================================================================
+           ===== KINETIC DARK-STUDIO PRODUCT SPLASH SCROLLYTELLING =====
+           =================================================================== */
+        #tab-home.active {
+            padding-top: 0;
+        }
+
+        .kinetic-fullbleed {
+            position: relative;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            background: #000000;
+            color: #FFFFFF;
+            overflow-x: clip;
+        }
+
+        .kinetic-scroll-track {
+            position: relative;
+            height: 310vh;
+            background: #000000;
+        }
+
+        .kinetic-sticky-stage {
+            position: sticky;
+            top: var(--sticky-header-h, 130px);
+            width: 100%;
+            height: calc(100vh - var(--sticky-header-h, 130px));
+            height: calc(100dvh - var(--sticky-header-h, 130px));
+            min-height: 460px;
+            background: #000000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kinetic-stage-frames {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            will-change: transform;
+        }
+
+        .kinetic-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            opacity: 0;
+            transform: scale(1);
+            will-change: opacity, transform;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .kinetic-frame.frame-1 {
+            opacity: 1;
+        }
+
+        /* Keep entire splash width crisp on ultrawide and mobile */
+        @media (min-aspect-ratio: 16/9) {
+            .kinetic-frame {
+                object-fit: contain;
+            }
+        }
+
+        /* Soft dark vignette edges for cinema depth */
+        .kinetic-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.78) 100%),
+                        linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 18%, transparent 76%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: 2;
+        }
+
+        /* Editorial kinetic text overlays */
+        .kinetic-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .kinetic-callout {
+            max-width: 390px;
+            opacity: 0;
+            will-change: transform, opacity;
+            padding: 18px 22px;
+            border-radius: 22px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 100%);
+        }
+
+        .kinetic-callout-left {
+            position: absolute;
+            left: 48px;
+            top: 50%;
+            transform: translate3d(-32px, -50%, 0);
+            text-align: left;
+        }
+
+        .kinetic-callout-right {
+            position: absolute;
+            right: 48px;
+            top: 50%;
+            transform: translate3d(32px, -50%, 0);
+            text-align: right;
+        }
+
+        .kinetic-eyebrow {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #38BDF8;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+        }
+
+        .kinetic-callout-right .kinetic-eyebrow {
+            color: #FACC15;
+        }
+
+        .kinetic-headline {
+            font-family: var(--font-display);
+            font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+            font-weight: 900;
+            line-height: 0.96;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            text-shadow: 0 6px 32px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.85);
+        }
+
+        .kinetic-sub {
+            font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.55;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98), 0 0 24px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Subtle top-left product badge inside dark stage */
+        .kinetic-stage-badge {
+            position: absolute;
+            top: 26px;
+            left: 36px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .kinetic-stage-badge i {
+            color: var(--logo-yellow-bg);
+        }
+
+        /* Stage progress indicator (01 / 04) */
+        .kinetic-progress-rail {
+            position: absolute;
+            right: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .kinetic-rail-track {
+            width: 2px;
+            height: 110px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .kinetic-rail-fill {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #38BDF8 0%, #FACC15 55%, #DB225C 100%);
+            transform-origin: top center;
+            transform: scaleY(0.1);
+            will-change: transform;
+        }
+
+        .kinetic-step-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: rgba(255, 255, 255, 0.7);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        /* Bottom "SCROLL TO EXPLORE" cue */
+        .kinetic-scroll-cue {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.72);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .kinetic-scroll-cue i {
+            font-size: 0.85rem;
+            color: #38BDF8;
+            animation: cueBounce 1.8s ease-in-out infinite;
+        }
+
+        @keyframes cueBounce {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(6px); opacity: 1; }
+        }
+
+        /* Bottom Finale CTA bar (appears during Stage 4 splash wave) */
+        .kinetic-finale-cta {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translate3d(-50%, 24px, 0);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+            width: calc(100% - 32px);
+            max-width: 680px;
+        }
+
+        .kinetic-finale-cta.is-interactive {
+            pointer-events: auto;
+        }
+
+        .kinetic-ghost-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: #FFFFFF;
+            font-family: var(--font-body);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s var(--ease-apple-pop), background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .kinetic-ghost-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Dark Editorial Numbered Pillars Strip (inspired by screenshot 6) */
+        .kinetic-editorial-strip {
+            background: #000000;
+            padding: 72px 24px 96px;
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .kinetic-editorial-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 44px;
+        }
+
+        .kinetic-ed-item {
+            position: relative;
+            padding-top: 34px;
+        }
+
+        .kinetic-ed-ghost {
+            position: absolute;
+            top: -18px;
+            left: -6px;
+            font-family: var(--font-display);
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.06);
+            letter-spacing: -0.04em;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .kinetic-ed-title {
+            position: relative;
+            font-family: var(--font-display);
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .kinetic-ed-tag {
+            position: relative;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #34D399;
+            margin-bottom: 12px;
+        }
+
+        .kinetic-ed-item:nth-child(2) .kinetic-ed-tag { color: #38BDF8; }
+        .kinetic-ed-item:nth-child(3) .kinetic-ed-tag { color: #FACC15; }
+
+        .kinetic-ed-desc {
+            position: relative;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* Clean cinema-to-ivory bridge gap before existing Home hero */
+        .kinetic-bridge-spacer {
+            height: 44px;
+            background: linear-gradient(180deg, #000000 0%, #FAF9F5 100%);
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 960px) {
+            .kinetic-callout-left { left: 24px; top: 18%; transform: translate3d(-18px, 0, 0); max-width: 320px; }
+            .kinetic-callout-right { right: 24px; top: 18%; transform: translate3d(18px, 0, 0); max-width: 320px; }
+            .kinetic-editorial-inner { grid-template-columns: 1fr; gap: 38px; }
+        }
+
+        @media (max-width: 768px) {
+            .kinetic-scroll-track { height: 240vh; }
+            .kinetic-frame { object-fit: cover; }
+            .kinetic-stage-badge { top: 16px; left: 16px; font-size: 0.62rem; padding: 5px 11px; }
+            .kinetic-progress-rail { right: 12px; }
+            .kinetic-rail-track { height: 74px; }
+            .kinetic-callout-left,
+            .kinetic-callout-right {
+                left: 20px;
+                right: 20px;
+                top: 12%;
+                text-align: center;
+                max-width: none;
+            }
+            .kinetic-headline { font-size: 2rem; }
+            .kinetic-sub { font-size: 0.85rem; }
+            .kinetic-finale-cta { bottom: 24px; gap: 8px; }
+            .kinetic-finale-cta .btn,
+            .kinetic-ghost-btn { padding: 9px 15px; font-size: 0.8rem; }
+            .kinetic-editorial-strip { padding: 52px 20px 64px; }
+            .kinetic-ed-title { font-size: 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .kinetic-scroll-track { height: auto; }
+            .kinetic-sticky-stage { position: relative; height: 75vh; }
+            .kinetic-frame.frame-3 { opacity: 1 !important; }
+            .kinetic-callout-left { opacity: 1 !important; transform: translateY(-50%) !important; }
+            .kinetic-finale-cta { opacity: 1 !important; transform: translateX(-50%) !important; pointer-events: auto !important; }
+            .kinetic-scroll-cue { display: none; }
+        }
+
+        /* ----- Calculator 5-field Responsive Input Grid & Cost Breakdown Strip ----- */
+        .calc-inputs-grid {
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)) !important;
+        }
+
+        .calc-breakdown-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 18px;
+            background: linear-gradient(135deg, #FFFDE8 0%, #F4F1EA 100%);
+            border: 1px solid var(--border-warm);
+            border-radius: var(--radius-md);
+            padding: 12px 18px;
+            margin-top: 16px;
+            margin-bottom: 18px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-body);
+        }
+
+        .calc-breakdown-strip .bd-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .calc-breakdown-strip .bd-val {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        .calc-breakdown-strip .bd-val.total {
+            color: var(--logo-magenta);
+        }
+
+        .calc-breakdown-strip .bd-eq {
+            color: var(--text-muted);
+            font-weight: 800;
+        }
+
+        .margin-status-good { color: #059669 !important; font-weight: 700; }
+        .margin-status-warn { color: #D97706 !important; font-weight: 700; }
+        .margin-status-loss { color: #DC2626 !important; font-weight: 700; }
+
     </style>
 </head>
 <body>
@@ -2337,31 +3609,35 @@
     <!-- ==================== TAB BAR NAVIGATION ==================== -->
     <nav class="tab-bar-container">
         <div class="container">
-            <div class="tab-bar">
-                <button class="tab-btn active" data-tab="tab-home" onclick="switchTab('tab-home')">
-                    <i class="fas fa-home"></i> Home & Overview
+            <div class="tab-bar" id="desktopTabBar">
+                <span class="tab-glider" id="tabGlider" aria-hidden="true"></span>
+                <button class="tab-btn active" data-tab="tab-home" aria-label="Home & Overview" onclick="switchTab('tab-home')">
+                    <i class="fas fa-home"></i> Home
                 </button>
-                <button class="tab-btn" data-tab="tab-owner" onclick="switchTab('tab-owner')">
+                <button class="tab-btn" data-tab="tab-owner" aria-label="Owner & Team" onclick="switchTab('tab-owner')">
                     <i class="fas fa-users"></i> Owner &amp; Team
                 </button>
-                <button class="tab-btn" data-tab="tab-products" onclick="switchTab('tab-products')">
-                    <i class="fas fa-flask"></i> Raw Material Concentrates
+                <button class="tab-btn" data-tab="tab-products" aria-label="Raw Material Concentrates" onclick="switchTab('tab-products')">
+                    <i class="fas fa-flask"></i> Concentrates
                 </button>
-                <button class="tab-btn" data-tab="tab-bottles" onclick="switchTab('tab-bottles')">
-                    <i class="fas fa-wine-bottle"></i> Bottle & Packaging Catalog
+                <button class="tab-btn" data-tab="tab-bottles" aria-label="Bottle & Packaging Catalog" onclick="switchTab('tab-bottles')">
+                    <i class="fas fa-wine-bottle"></i> Bottles
                 </button>
-                <button class="tab-btn" data-tab="tab-pricing" onclick="switchTab('tab-pricing')">
-                    <i class="fas fa-file-invoice-dollar"></i> Price List & Margins
+                <button class="tab-btn" data-tab="tab-pricing" aria-label="Price List & Margins" onclick="switchTab('tab-pricing')">
+                    <i class="fas fa-file-invoice-dollar"></i> Price List
                 </button>
-                <button class="tab-btn" data-tab="tab-making" onclick="switchTab('tab-making')">
-                    <i class="fas fa-clipboard-list"></i> Making Process & SOPs
+                <button class="tab-btn" data-tab="tab-making" aria-label="Making Process & SOPs" onclick="switchTab('tab-making')">
+                    <i class="fas fa-clipboard-list"></i> Making SOPs
                 </button>
-                <button class="tab-btn" data-tab="tab-contact" onclick="switchTab('tab-contact')">
-                    <i class="fas fa-envelope-open-text"></i> Contact & Order
+                <button class="tab-btn" data-tab="tab-contact" aria-label="Contact & Order" onclick="switchTab('tab-contact')">
+                    <i class="fas fa-envelope-open-text"></i> Contact
                 </button>
             </div>
         </div>
     </nav>
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
     </div>
 
     <!-- ==================== MAIN CONTAINER ==================== -->
@@ -2369,10 +3645,99 @@
 
         <!-- ==================== TAB 1: HOME & OVERVIEW ==================== -->
         <section id="tab-home" class="tab-panel active">
+
+            <!-- FULL-BLEED KINETIC PRODUCT SPLASH SHOWCASE (SCROLL-SCRUBBED) -->
+            <div class="kinetic-fullbleed" id="kineticShowcase">
+                <div class="kinetic-scroll-track" id="kineticTrack">
+                    <div class="kinetic-sticky-stage">
+                        <div class="kinetic-stage-frames" id="kineticFrames">
+                            <img src="images/kinetic_stage_1.jpg" alt="Khushali Chemicals Concentrate Studio Base" class="kinetic-frame frame-1" id="kf1" decoding="async">
+                            <img src="images/kinetic_stage_2.jpg" alt="Concentrate Droplets Ignition" class="kinetic-frame frame-2" id="kf2" decoding="async">
+                            <img src="images/kinetic_stage_3.jpg" alt="Explosive Cyan and Gold Liquid Splash" class="kinetic-frame frame-3" id="kf3" decoding="async">
+                            <img src="images/kinetic_stage_4.jpg" alt="Liquid Splash Wave Crescendo" class="kinetic-frame frame-4" id="kf4" decoding="async">
+                        </div>
+
+                        <div class="kinetic-vignette" aria-hidden="true"></div>
+
+                        <div class="kinetic-stage-badge">
+                            <i class="fas fa-wand-magic-sparkles"></i> Khushali Chemicals • Jaipur
+                        </div>
+
+                        <div class="kinetic-overlay">
+                            <div class="kinetic-callout kinetic-callout-left" id="kCalloutLeft">
+                                <span class="kinetic-eyebrow">Pure Concentrate Science</span>
+                                <h2 class="kinetic-headline">Kinetic<br>Purity.</h2>
+                                <p class="kinetic-sub">Single-compound chemical mixtures crafted for crystal clarity, rich foam, and effortless mixing.</p>
+                            </div>
+
+                            <div class="kinetic-callout kinetic-callout-right" id="kCalloutRight">
+                                <span class="kinetic-eyebrow">High-Yield Formula</span>
+                                <h2 class="kinetic-headline">Up To<br>1:100.</h2>
+                                <p class="kinetic-sub">1 Kg concentrate transforms into up to 100 litres of finished cleaning power — maximum margins built in.</p>
+                            </div>
+                        </div>
+
+                        <div class="kinetic-progress-rail" aria-hidden="true">
+                            <span class="kinetic-step-label" id="kStepLabel">01 / 04</span>
+                            <div class="kinetic-rail-track">
+                                <div class="kinetic-rail-fill" id="kRailFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="kinetic-scroll-cue" id="kScrollCue">
+                            <span>Scroll To Explore</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+
+                        <div class="kinetic-finale-cta" id="kFinaleCta">
+                            <button type="button" class="btn btn-magenta" onclick="switchTab('tab-products')">
+                                <i class="fas fa-flask"></i> Explore Concentrates
+                            </button>
+                            <button type="button" class="btn btn-yellow" onclick="switchTab('tab-pricing')">
+                                <i class="fas fa-calculator"></i> Margin Calculator
+                            </button>
+                            <button type="button" class="kinetic-ghost-btn" onclick="switchTab('tab-bottles')">
+                                <i class="fas fa-wine-bottle"></i> View Bottles
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dark Editorial Numbered Pillars -->
+                <div class="kinetic-editorial-strip">
+                    <div class="kinetic-editorial-inner">
+                        <div class="kinetic-ed-item">
+                            <span class="kinetic-ed-ghost">01</span>
+                            <div class="kinetic-ed-title">Ready Concentrates</div>
+                            <div class="kinetic-ed-tag">12+ High-Yield Formulas</div>
+                            <p class="kinetic-ed-desc">Floor cleaner, white &amp; colour phenyl, dishwash, handwash, glass cleaner, room freshener — bas paani milayein aur brand ready.</p>
+                        </div>
+                        <div class="kinetic-ed-item">
+                            <span class="kinetic-ed-ghost">02</span>
+                            <div class="kinetic-ed-title">Custom Packaging</div>
+                            <div class="kinetic-ed-tag">Bottles • Cans • Pumps</div>
+                            <p class="kinetic-ed-desc">500ml, 1L, aur 5L HDPE cans, lotion pumps aur trigger sprayers factory rates aur lowest MOQ ke saath.</p>
+                        </div>
+                        <div class="kinetic-ed-item">
+                            <span class="kinetic-ed-ghost">03</span>
+                            <div class="kinetic-ed-title">Maximum Margins</div>
+                            <div class="kinetic-ed-tag">Pan-India • 20+ States</div>
+                            <p class="kinetic-ed-desc">Real dynamic costing aur wide dilution ratios (1:4 se 1:100 tak) ke saath wholesale aur retail dono me unbeatable profit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="kinetic-bridge-spacer" aria-hidden="true"></div>
+
             <!-- Hero Banner -->
             <div class="hero-banner">
-                <div>
-                    <div style="margin-bottom: 14px;">
+                <div class="hero-ambient" aria-hidden="true">
+                    <span class="hero-orb hero-orb-1"></span>
+                    <span class="hero-orb hero-orb-2"></span>
+                    <span class="hero-orb hero-orb-3"></span>
+                </div>
+                <div class="hero-copy-col">
+                    <div class="hero-kicker" style="margin-bottom: 14px;">
                         <span class="badge-pill badge-magenta">
                             <i class="fas fa-award"></i> Pan-India Trusted Chemical Manufacturer
                         </span>
@@ -3087,7 +4452,8 @@
                         <span class="badge-pill badge-magenta"><i class="fas fa-calculator"></i> Live Dilution &amp; Profit Calculator</span>
                         <h3 style="font-size: 1.35rem; margin-top: 6px;">Kitne Litre Mein Kitna Product &amp; Profit Banega?</h3>
                     </div>
-                    <div class="calc-mode-toggle" role="group" aria-label="Calculator Mode">
+                    <div class="calc-mode-toggle" id="calcModeToggle" role="group" aria-label="Calculator Mode">
+                        <span class="calc-mode-glider" id="calcModeGlider" aria-hidden="true"></span>
                         <button type="button" class="calc-mode-btn active" id="modeLitresBtn" onclick="setCalcMode('litres')">
                             Target Litres Daalein
                         </button>
@@ -3101,18 +4467,18 @@
                     <div class="form-field" style="margin-bottom: 0;">
                         <label for="calcProduct">1. Product Chunein</label>
                         <select id="calcProduct" class="input-clean" onchange="onCalcProductChange()">
-                            <option value="white_phenyl">White Phenyl (1:30)</option>
-                            <option value="colour_phenyl">Colour Phenyl Rose (1:30)</option>
-                            <option value="floor_cleaner">Floor Cleaner Lizol (1:40 - 1:60)</option>
-                            <option value="toilet_cleaner">Toilet Cleaner Diamond (1:7)</option>
-                            <option value="bathroom_cleaner">Bathroom Cleaner Red (1:4 - 1:8)</option>
-                            <option value="handwash">Liquid Handwash Rose (1:9)</option>
-                            <option value="dishwash">Dishwash Gel (1:9)</option>
-                            <option value="fabric_wash">Fabric Wash Detergent (1:9)</option>
+                            <option value="white_phenyl">White Phenyl (1:30 - 1:60)</option>
+                            <option value="colour_phenyl">Colour Phenyl Rose (1:30 - 1:60)</option>
+                            <option value="floor_cleaner">Floor Cleaner Lizol (1:40 - 1:80)</option>
+                            <option value="toilet_cleaner">Toilet Cleaner Diamond (1:6 - 1:12)</option>
+                            <option value="bathroom_cleaner">Bathroom Cleaner Red (1:4 - 1:9)</option>
+                            <option value="handwash">Liquid Handwash Rose (1:9 - 1:30)</option>
+                            <option value="dishwash">Dishwash Gel (1:9 - 1:30)</option>
+                            <option value="fabric_wash">Fabric Wash Detergent (1:9 - 1:30)</option>
                             <option value="glass_cleaner">Glass Cleaner Colin (1:80 - 1:100)</option>
-                            <option value="black_phenyl">Black Phenyl (1:6 - 1:9)</option>
-                            <option value="car_wash">Car Wash Shampoo (1:9)</option>
-                            <option value="room_freshner">Room Freshner (1:20)</option>
+                            <option value="black_phenyl">Black Phenyl (1:6 - 1:9, No Salt)</option>
+                            <option value="car_wash">Car Wash Shampoo (1:9 - 1:30)</option>
+                            <option value="room_freshner">Room Freshener (1:15 - 1:20)</option>
                         </select>
                     </div>
 
@@ -3123,7 +4489,7 @@
 
                     <div class="form-field" style="margin-bottom: 0;">
                         <label for="calcPackSize">3. Bottle / Can Size</label>
-                        <select id="calcPackSize" class="input-clean" onchange="updateDilutionCalc()">
+                        <select id="calcPackSize" class="input-clean" onchange="onCalcPackSizeChange()">
                             <option value="1">1 Litre Bottle</option>
                             <option value="0.5">500 ml Bottle</option>
                             <option value="5">5 Litre Can</option>
@@ -3133,9 +4499,14 @@
                     <div class="form-field" style="margin-bottom: 0;">
                         <label for="calcRatio">4. Dilution Ratio (1 Kg : Water)</label>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <input type="range" id="calcRatio" min="30" max="30" value="30" style="flex: 1; accent-color: var(--logo-magenta);" oninput="updateDilutionCalc()">
-                            <span id="calcRatioText" style="font-family: var(--font-mono); font-weight: 800; color: var(--logo-magenta); min-width: 48px;">1:30</span>
+                            <input type="range" id="calcRatio" min="30" max="60" value="30" style="flex: 1; accent-color: var(--logo-magenta);" oninput="updateDilutionCalc()">
+                            <span id="calcRatioText" style="font-family: var(--font-mono); font-weight: 800; color: var(--logo-magenta); min-width: 52px;">1:30</span>
                         </div>
+                    </div>
+
+                    <div class="form-field" style="margin-bottom: 0;">
+                        <label for="calcPackCost">5. Bottle/Pack Cost (₹/unit)</label>
+                        <input type="number" id="calcPackCost" class="input-clean" value="5" min="0" step="0.5" title="Enter 0 for loose/bulk liquid cost only" oninput="updateDilutionCalc()">
                     </div>
                 </div>
 
@@ -3146,6 +4517,14 @@
                     <button type="button" class="calc-preset-chip" onclick="setCalcQty(100)">100 L</button>
                     <button type="button" class="calc-preset-chip" onclick="setCalcQty(250)">250 L</button>
                     <button type="button" class="calc-preset-chip" onclick="setCalcQty(500)">500 L</button>
+                </div>
+
+                <div class="calc-breakdown-strip" id="calcBreakdownStrip">
+                    <span class="bd-item"><i class="fas fa-droplet" style="color: var(--logo-cyan);"></i> Liquid / L: <span class="bd-val" id="bdLiquidPerL">₹8.23</span></span>
+                    <span class="bd-item"><i class="fas fa-flask" style="color: var(--logo-magenta);"></i> Chem / unit: <span class="bd-val" id="bdChemPerUnit">₹8.23</span></span>
+                    <span class="bd-item"><i class="fas fa-cubes" style="color: #D97706;"></i> Salt / unit: <span class="bd-val" id="bdSaltPerUnit">₹0.00</span></span>
+                    <span class="bd-item"><i class="fas fa-wine-bottle" style="color: #0284C7;"></i> Pack / unit: <span class="bd-val" id="bdPackPerUnit">₹5.00</span></span>
+                    <span class="bd-item"><span class="bd-eq">=</span> Final Cost / unit: <span class="bd-val total" id="bdFinalUnitCost">₹13.23</span></span>
                 </div>
 
                 <div class="calc-results-grid">
@@ -3637,15 +5016,15 @@
                         <h4><i class="fas fa-scale-balanced"></i> Ingredients & Weights:</h4>
                         <div class="sop-ing-item"><strong>Concentrate:</strong> 1 KG Black Phenyl Concentrate</div>
                         <div class="sop-ing-item"><strong>Water:</strong> 6 KG to 9 KG RO Water (&lt; 70 TDS)</div>
-                        <div class="sop-ing-item"><strong>Salt:</strong> 200 Gm Salt (Namak)</div>
+                        <div class="sop-ing-item"><strong>Salt:</strong> No Salt Required (Namak nahi dalna)</div>
                     </div>
 
                     <div class="sop-steps-box">
                         <h4><i class="fas fa-list-check"></i> Manufacturing Method:</h4>
                         <ol>
                             <li>1:9 dilution ke liye 1 KG Black Concentrate lein.</li>
-                            <li>Isme 9 KG RO water (&lt; 70 TDS) dheere-dheere daal kar stir karte huye mix karein.</li>
-                            <li>Ab isme 200 Gm salt (namak) mix karein.</li>
+                            <li>Isme 6 KG se 9 KG RO water (&lt; 70 TDS) dheere-dheere daal kar stir karte huye mix karein.</li>
+                            <li>Isme namak (salt) bilkul nahi dalna hai.</li>
                             <li>Black phenyl ko aap 1:6 se 1:9 tak kisi bhi dilution mein bana sakte hain. Banane ke baad pack karein.</li>
                         </ol>
                     </div>
@@ -3932,8 +5311,24 @@
         <span>WhatsApp Order</span>
     </a>
 
+    <!-- ==================== APPLE FROSTED IMAGE LIGHTBOX ==================== -->
+    <div class="apple-lightbox" id="appleLightbox" role="dialog" aria-modal="true" aria-label="Image Preview" onclick="if(event.target===this) closeAppleLightbox()">
+        <div class="apple-lightbox-inner">
+            <button type="button" class="apple-lightbox-close" onclick="closeAppleLightbox()" aria-label="Close preview">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="appleLightboxImg" src="" alt="">
+            <div class="apple-lightbox-caption" id="appleLightboxCaption"></div>
+        </div>
+    </div>
+
     <!-- ==================== SCRIPTS ==================== -->
     <script>
+        const PREFERS_REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentTabId = 'tab-home';
+        let tabSwitchTimer = null;
+        let revealObserver = null;
+
         function openMobileNav() {
             const drawer = document.getElementById('mobileNavDrawer');
             const backdrop = document.getElementById('mobileNavBackdrop');
@@ -3950,13 +5345,65 @@
             document.body.style.overflow = '';
         }
 
-        function switchTab(tabId) {
+        function positionTabGlider(activeBtn, instant) {
+            const bar = document.getElementById('desktopTabBar');
+            const glider = document.getElementById('tabGlider');
+            if (!bar || !glider || !activeBtn) return;
+            const barRect = bar.getBoundingClientRect();
+            const btnRect = activeBtn.getBoundingClientRect();
+            if (btnRect.width === 0) return;
+
+            if (instant) {
+                const prevTrans = glider.style.transition;
+                glider.style.transition = 'none';
+                glider.style.width = btnRect.width + 'px';
+                glider.style.transform = `translate3d(${btnRect.left - barRect.left + bar.scrollLeft}px, 0, 0)`;
+                glider.style.opacity = '1';
+                glider.offsetHeight;
+                glider.style.transition = prevTrans;
+            } else {
+                glider.style.width = btnRect.width + 'px';
+                glider.style.transform = `translate3d(${btnRect.left - barRect.left + bar.scrollLeft}px, 0, 0)`;
+                glider.style.opacity = '1';
+            }
+            bar.classList.add('glider-ready');
+        }
+
+        function positionCalcGlider(instant) {
+            const toggle = document.getElementById('calcModeToggle');
+            const glider = document.getElementById('calcModeGlider');
+            if (!toggle || !glider) return;
+            const activeBtn = toggle.querySelector('.calc-mode-btn.active');
+            if (!activeBtn) return;
+            const tRect = toggle.getBoundingClientRect();
+            const bRect = activeBtn.getBoundingClientRect();
+            if (bRect.width === 0) return;
+            if (instant) {
+                const prev = glider.style.transition;
+                glider.style.transition = 'none';
+                glider.style.width = bRect.width + 'px';
+                glider.style.transform = `translate3d(${bRect.left - tRect.left - 4}px, 0, 0)`;
+                glider.offsetHeight;
+                glider.style.transition = prev;
+            } else {
+                glider.style.width = bRect.width + 'px';
+                glider.style.transform = `translate3d(${bRect.left - tRect.left - 4}px, 0, 0)`;
+            }
+            toggle.classList.add('glider-ready');
+        }
+
+        function switchTab(tabId, skipExit) {
+            const targetPanel = document.getElementById(tabId);
+            if (!targetPanel) return;
+
             // Update Desktop Tab Buttons & Mobile Drawer Items
+            let activeDesktopBtn = null;
             const buttons = document.querySelectorAll('.tab-btn, .mobile-nav-item');
             buttons.forEach(btn => {
                 if (btn.getAttribute('data-tab') === tabId) {
                     btn.classList.add('active');
                     if (btn.classList.contains('tab-btn')) {
+                        activeDesktopBtn = btn;
                         btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                     }
                 } else {
@@ -3965,36 +5412,94 @@
             });
             closeMobileNav();
 
-            // Update Tab Panels
-            const panels = document.querySelectorAll('.tab-panel');
-            panels.forEach(panel => {
-                if (panel.id === tabId) {
-                    panel.classList.add('active');
-                } else {
-                    panel.classList.remove('active');
-                }
-            });
+            // Slide Apple glider pill
+            if (activeDesktopBtn) {
+                requestAnimationFrame(() => positionTabGlider(activeDesktopBtn, Boolean(skipExit)));
+            }
 
-            // Smooth scroll to tab bar top if scrolled down
-            const bar = document.querySelector('.tab-bar-container');
-            if (bar && window.scrollY > bar.offsetTop) {
-                window.scrollTo({ top: bar.offsetTop - 85, behavior: 'smooth' });
+            const prevPanel = document.querySelector('.tab-panel.active');
+
+            const activateNext = () => {
+                const panels = document.querySelectorAll('.tab-panel');
+                panels.forEach(panel => {
+                    panel.classList.remove('is-leaving');
+                    if (panel.id === tabId) {
+                        panel.classList.add('active');
+                        // Force fresh keynote animation replay on every visit
+                        panel.style.animation = 'none';
+                        panel.offsetHeight;
+                        panel.style.animation = '';
+                    } else {
+                        panel.classList.remove('active');
+                    }
+                });
+                currentTabId = tabId;
+
+                // Scroll smoothly to top of tab content
+                if (!skipExit && window.scrollY > 120) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                // Re-prepare Apple scroll reveals & count-ups for the active tab
+                prepareTabAnimations(targetPanel);
+                if (tabId === 'tab-pricing') {
+                    requestAnimationFrame(() => positionCalcGlider(true));
+                }
+                updateScrollEffects();
+            };
+
+            if (tabSwitchTimer) clearTimeout(tabSwitchTimer);
+
+            if (skipExit || PREFERS_REDUCED_MOTION || !prevPanel || prevPanel.id === tabId) {
+                activateNext();
+            } else {
+                prevPanel.classList.add('is-leaving');
+                tabSwitchTimer = setTimeout(() => {
+                    prevPanel.classList.remove('active', 'is-leaving');
+                    activateNext();
+                }, 170);
             }
 
             // Sync URL hash
             history.replaceState(null, null, '#' + tabId);
         }
 
-        // On Load Check URL Hash & Init Calculator
+        // On Load Check URL Hash & Init Motion + Calculator
         window.addEventListener('DOMContentLoaded', () => {
             onCalcProductChange();
+            initAppleMotionSystem();
             const hash = window.location.hash.replace('#', '');
-            if (hash && document.getElementById(hash)) {
-                switchTab(hash);
+            if (hash && document.getElementById(hash) && document.getElementById(hash).classList.contains('tab-panel')) {
+                switchTab(hash, true);
+            } else {
+                const initialBtn = document.querySelector('.tab-btn.active');
+                if (initialBtn) positionTabGlider(initialBtn, true);
+                prepareTabAnimations(document.getElementById('tab-home'));
             }
+            requestAnimationFrame(() => {
+                const activeBtn = document.querySelector('.tab-btn.active');
+                if (activeBtn) positionTabGlider(activeBtn, true);
+                positionCalcGlider(true);
+                updateScrollEffects();
+            });
         });
 
-        
+        // Smooth staggered entrance helper for SOP cards
+        function animateVisibleSOPCards(cards) {
+            let idx = 0;
+            cards.forEach(card => {
+                card.classList.remove('sop-pop-in');
+                if (card.style.display !== 'none') {
+                    card.classList.remove('reveal-item');
+                    card.classList.add('is-revealed', 'reveal-done');
+                    card.style.setProperty('--sop-delay', Math.min(idx * 45, 320) + 'ms');
+                    card.offsetHeight;
+                    card.classList.add('sop-pop-in');
+                    idx++;
+                }
+            });
+        }
+
         // Filter SOPs by Category
         function filterSOP(category, btn) {
             const grid = document.getElementById('sopCardsGrid');
@@ -4022,6 +5527,8 @@
                 card.style.display = match ? 'flex' : 'none';
                 if (match) visibleCount++;
             });
+
+            animateVisibleSOPCards(cards);
 
             if (statusEl) {
                 statusEl.innerHTML = `<i class="fas fa-check-circle"></i> Showing ${visibleCount} of ${cards.length} Bulk Methods`;
@@ -4062,6 +5569,8 @@
                 }
             });
 
+            animateVisibleSOPCards(cards);
+
             if (statusEl) {
                 statusEl.innerHTML = `<i class="fas fa-flask"></i> Viewing: ${activeTitle}`;
             }
@@ -4069,109 +5578,111 @@
 
         
         // ===== DILUTION & PROFIT CALCULATOR LOGIC =====
+        const SALT_RATE_PER_KG = 12; // Commercial salt average ₹12/kg
+
         const CALC_PRODUCTS = {
             white_phenyl: {
                 name: 'White Phenyl',
-                minRatio: 30, maxRatio: 30, defaultRatio: 30,
+                minRatio: 30, maxRatio: 60, defaultRatio: 30,
                 saltPerKg: 0,
                 waterSpec: '150-250 TDS Water',
-                note: 'White Phenyl: 150-250 TDS paani dheere-dheere milayein aur bottle neck tak full bharein.',
+                note: 'White Phenyl: 1:30 se 1:60 tak 150-250 TDS paani dheere-dheere milayein. Isme namak nahi dalna hai.',
                 slabs: [{ min: 50, rate: 245 }, { min: 25, rate: 250 }, { min: 0, rate: 255 }],
                 packs: {
-                    '1':   { cost: 13, ws: 18, ret: 25, mrp: 60 },
-                    '0.5': { cost: 8.5, ws: 12, ret: 18, mrp: 35 },
-                    '5':   { cost: 55, ws: 75, ret: 100, mrp: 275 }
+                    '1':   { packCost: 5, ws: 18, ret: 25, mrp: 60 },
+                    '0.5': { packCost: 4.5, ws: 12, ret: 18, mrp: 35 },
+                    '5':   { packCost: 16, ws: 75, ret: 100, mrp: 275 }
                 }
             },
             colour_phenyl: {
                 name: 'Colour Phenyl (Rose)',
-                minRatio: 30, maxRatio: 30, defaultRatio: 30,
+                minRatio: 30, maxRatio: 60, defaultRatio: 30,
                 saltPerKg: 0,
                 waterSpec: '150-250 TDS Water',
-                note: 'Colour Phenyl (Rose): 150-250 TDS paani use karein taaki milky rose emulsion stable rahe.',
+                note: 'Colour Phenyl (Rose): 1:30 se 1:60 tak 150-250 TDS paani use karein taaki milky rose emulsion stable rahe.',
                 slabs: [{ min: 50, rate: 255 }, { min: 25, rate: 260 }, { min: 0, rate: 265 }],
                 packs: {
-                    '1':   { cost: 13.5, ws: 18, ret: 25, mrp: 60 },
-                    '0.5': { cost: 9, ws: 12, ret: 18, mrp: 35 },
-                    '5':   { cost: 58, ws: 78, ret: 105, mrp: 275 }
+                    '1':   { packCost: 5, ws: 18, ret: 25, mrp: 60 },
+                    '0.5': { packCost: 4.5, ws: 12, ret: 18, mrp: 35 },
+                    '5':   { packCost: 16, ws: 78, ret: 105, mrp: 275 }
                 }
             },
             floor_cleaner: {
                 name: 'Floor Cleaner (Lizol)',
-                minRatio: 40, maxRatio: 60, defaultRatio: 50,
+                minRatio: 40, maxRatio: 80, defaultRatio: 50,
                 saltPerKg: 0,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Floor Cleaner (Lizol): 1:40 se 1:60 tak mix karein aur 24 ghante cover karke rakhein.',
+                note: 'Floor Cleaner (Lizol): 1:40 se 1:80 tak mix karein aur 24 ghante cover karke rakhein.',
                 slabs: [{ min: 50, rate: 800 }, { min: 25, rate: 810 }, { min: 0, rate: 820 }],
                 packs: {
-                    '1':   { cost: 38, ws: 60, ret: 100, mrp: 149 },
-                    '0.5': { cost: 26, ws: 42, ret: 70, mrp: 99 },
-                    '5':   { cost: 120, ws: 190, ret: 250, mrp: 699 }
+                    '1':   { packCost: 20, ws: 60, ret: 100, mrp: 149 },
+                    '0.5': { packCost: 15, ws: 42, ret: 70, mrp: 99 },
+                    '5':   { packCost: 48, ws: 190, ret: 250, mrp: 699 }
                 }
             },
             toilet_cleaner: {
                 name: 'Toilet Cleaner (Diamond)',
-                minRatio: 7, maxRatio: 7, defaultRatio: 7,
+                minRatio: 6, maxRatio: 12, defaultRatio: 7,
                 saltPerKg: 0,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Toilet Cleaner: <70 TDS RO paani mein milakar 24 ghante rakhein, thick blue gel ready hoga.',
+                note: 'Toilet Cleaner: 1:6 se 1:12 tak <70 TDS RO paani mein milakar 24 ghante rakhein, thick blue gel ready hoga.',
                 slabs: [{ min: 50, rate: 115 }, { min: 15, rate: 120 }, { min: 0, rate: 125 }],
                 packs: {
-                    '1':   { cost: 38, ws: 60, ret: 100, mrp: 199 },
-                    '0.5': { cost: 22, ws: 34, ret: 60, mrp: 99 },
-                    '5':   { cost: 125, ws: 160, ret: 220, mrp: 599 }
+                    '1':   { packCost: 22, ws: 60, ret: 100, mrp: 199 },
+                    '0.5': { packCost: 15, ws: 34, ret: 60, mrp: 99 },
+                    '5':   { packCost: 48, ws: 160, ret: 220, mrp: 599 }
                 }
             },
             bathroom_cleaner: {
                 name: 'Bathroom Cleaner (Red Clean)',
-                minRatio: 4, maxRatio: 8, defaultRatio: 4,
+                minRatio: 4, maxRatio: 9, defaultRatio: 4,
                 saltPerKg: 125,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Bathroom Cleaner: Pehle paani mein salt gholein, fir concentrate daal kar overnight rakhein.',
+                note: 'Bathroom Cleaner: 1:4 se 1:9 dilution. Pehle paani mein salt gholein, fir concentrate daal kar overnight rakhein.',
                 slabs: [{ min: 50, rate: 135 }, { min: 25, rate: 140 }, { min: 0, rate: 145 }],
                 packs: {
-                    '1':   { cost: 35, ws: 55, ret: 80, mrp: 185 },
-                    '0.5': { cost: 26, ws: 43, ret: 60, mrp: 125 },
-                    '5':   { cost: 135, ws: 185, ret: 260, mrp: 650 }
+                    '1':   { packCost: 16, ws: 55, ret: 80, mrp: 185 },
+                    '0.5': { packCost: 12.8, ws: 43, ret: 60, mrp: 125 },
+                    '5':   { packCost: 48, ws: 185, ret: 260, mrp: 650 }
                 }
             },
             handwash: {
                 name: 'Liquid Handwash (Rose)',
-                minRatio: 9, maxRatio: 9, defaultRatio: 9,
+                minRatio: 9, maxRatio: 30, defaultRatio: 9,
                 saltPerKg: 500,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Handwash: 8.5L paani + 500g salt gholne ke baad 1kg concentrate milayein, 24 ghante rest dein.',
+                note: 'Handwash: 1:9 se 1:30 tak RO paani + 500g/kg salt gholne ke baad concentrate milayein, 24 ghante rest dein.',
                 slabs: [{ min: 50, rate: 340 }, { min: 25, rate: 345 }, { min: 0, rate: 350 }],
                 packs: {
-                    '1':   { cost: 49, ws: 72, ret: 100, mrp: 165 },
-                    '0.5': { cost: 32, ws: 48, ret: 70, mrp: 115 },
-                    '5':   { cost: 180, ws: 235, ret: 350, mrp: 699 }
+                    '1':   { packCost: 24, ws: 72, ret: 100, mrp: 165 },
+                    '0.5': { packCost: 18, ws: 48, ret: 70, mrp: 115 },
+                    '5':   { packCost: 48, ws: 235, ret: 350, mrp: 699 }
                 }
             },
             dishwash: {
                 name: 'Dishwash Gel',
-                minRatio: 9, maxRatio: 9, defaultRatio: 9,
+                minRatio: 9, maxRatio: 30, defaultRatio: 9,
                 saltPerKg: 500,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Dishwash Gel: 8.5L paani + 500g salt ghol kar concentrate milayein, 24 ghante baad crystal clear gel ready.',
+                note: 'Dishwash Gel: 1:9 se 1:30 tak RO paani + 500g/kg salt ghol kar concentrate milayein, 24 ghante baad crystal gel ready.',
                 slabs: [{ min: 50, rate: 340 }, { min: 25, rate: 345 }, { min: 0, rate: 350 }],
                 packs: {
-                    '1':   { cost: 48, ws: 70, ret: 110, mrp: 198 },
-                    '0.5': { cost: 25, ws: 36, ret: 60, mrp: 99 },
-                    '5':   { cost: 175, ws: 230, ret: 340, mrp: 699 }
+                    '1':   { packCost: 18, ws: 70, ret: 110, mrp: 198 },
+                    '0.5': { packCost: 12, ws: 36, ret: 60, mrp: 99 },
+                    '5':   { packCost: 48, ws: 230, ret: 340, mrp: 699 }
                 }
             },
             fabric_wash: {
                 name: 'Fabric Wash (Liquid Detergent)',
-                minRatio: 9, maxRatio: 9, defaultRatio: 9,
+                minRatio: 9, maxRatio: 30, defaultRatio: 9,
                 saltPerKg: 500,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Fabric Wash: 8.5L RO paani mein 500g namak ghol kar 1kg concentrate milayein aur 1 din rakhein.',
+                note: 'Fabric Wash: 1:9 se 1:30 tak RO paani mein 500g/kg namak ghol kar concentrate milayein aur 1 din rakhein.',
                 slabs: [{ min: 50, rate: 340 }, { min: 25, rate: 345 }, { min: 0, rate: 350 }],
                 packs: {
-                    '1':   { cost: 55, ws: 70, ret: 100, mrp: 199 },
-                    '0.5': { cost: 32, ws: 44, ret: 65, mrp: 110 },
-                    '5':   { cost: 195, ws: 250, ret: 360, mrp: 799 }
+                    '1':   { packCost: 20, ws: 70, ret: 100, mrp: 199 },
+                    '0.5': { packCost: 14, ws: 44, ret: 65, mrp: 110 },
+                    '5':   { packCost: 48, ws: 250, ret: 360, mrp: 799 }
                 }
             },
             glass_cleaner: {
@@ -4179,51 +5690,51 @@
                 minRatio: 80, maxRatio: 100, defaultRatio: 99,
                 saltPerKg: 0,
                 waterSpec: '0 TDS DM / Battery Water',
-                note: 'Glass Cleaner: Hamesha 0 TDS DM/Battery water use karein aur overnight cover karke rakhein.',
+                note: 'Glass Cleaner: 1:80 se 1:100 dilution. Hamesha 0 TDS DM/Battery water use karein aur overnight cover karke rakhein.',
                 slabs: [{ min: 50, rate: 150 }, { min: 25, rate: 155 }, { min: 0, rate: 160 }],
                 packs: {
-                    '1':   { cost: 40, ws: 60, ret: 100, mrp: 180 },
-                    '0.5': { cost: 24, ws: 35, ret: 60, mrp: 99 },
-                    '5':   { cost: 120, ws: 170, ret: 250, mrp: 599 }
+                    '1':   { packCost: 28, ws: 60, ret: 100, mrp: 180 },
+                    '0.5': { packCost: 22.5, ws: 35, ret: 60, mrp: 99 },
+                    '5':   { packCost: 48, ws: 170, ret: 250, mrp: 599 }
                 }
             },
             black_phenyl: {
                 name: 'Black Phenyl',
                 minRatio: 6, maxRatio: 9, defaultRatio: 9,
-                saltPerKg: 200,
+                saltPerKg: 0,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Black Phenyl: 1:6 se 1:9 dilution mein RO paani milayein aur 200g/kg namak mix karein.',
+                note: 'Black Phenyl: 1:6 se 1:9 dilution mein RO paani milayein. Isme NAMAK (Salt) bilkul nahi dalna hai!',
                 slabs: [{ min: 50, rate: 165 }, { min: 25, rate: 170 }, { min: 0, rate: 175 }],
                 packs: {
-                    '1':   { cost: 26, ws: 36, ret: 60, mrp: 99 },
-                    '0.5': { cost: 16, ws: 24, ret: 38, mrp: 60 },
-                    '5':   { cost: 95, ws: 135, ret: 195, mrp: 399 }
+                    '1':   { packCost: 8.5, ws: 36, ret: 60, mrp: 99 },
+                    '0.5': { packCost: 6, ws: 24, ret: 38, mrp: 60 },
+                    '5':   { packCost: 48, ws: 135, ret: 195, mrp: 399 }
                 }
             },
             car_wash: {
                 name: 'Car Wash Shampoo',
-                minRatio: 9, maxRatio: 9, defaultRatio: 9,
+                minRatio: 9, maxRatio: 30, defaultRatio: 9,
                 saltPerKg: 500,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Car Wash: 8.5L RO paani + 500g commercial salt ghol kar concentrate milayein, 1 din rest dein.',
+                note: 'Car Wash: 1:9 se 1:30 tak RO paani + 500g/kg commercial salt ghol kar concentrate milayein, 1 din rest dein.',
                 slabs: [{ min: 50, rate: 340 }, { min: 25, rate: 345 }, { min: 0, rate: 350 }],
                 packs: {
-                    '1':   { cost: 52, ws: 72, ret: 110, mrp: 199 },
-                    '0.5': { cost: 30, ws: 45, ret: 65, mrp: 115 },
-                    '5':   { cost: 185, ws: 245, ret: 360, mrp: 750 }
+                    '1':   { packCost: 20, ws: 72, ret: 110, mrp: 199 },
+                    '0.5': { packCost: 14, ws: 45, ret: 65, mrp: 115 },
+                    '5':   { packCost: 48, ws: 245, ret: 360, mrp: 750 }
                 }
             },
             room_freshner: {
-                name: 'Room Freshner',
-                minRatio: 20, maxRatio: 20, defaultRatio: 20,
+                name: 'Room Freshener',
+                minRatio: 15, maxRatio: 20, defaultRatio: 20,
                 saltPerKg: 0,
                 waterSpec: 'RO Water (< 70 TDS)',
-                note: 'Room Freshner: 18-20L RO paani (<70 TDS) mein 1kg concentrate mix karein, instant spray ready.',
+                note: 'Room Freshener: 1:15 se 1:20 tak RO paani (<70 TDS) mein 1kg concentrate mix karein, instant spray ready.',
                 slabs: [{ min: 10, rate: 1210 }, { min: 0, rate: 1220 }],
                 packs: {
-                    '1':   { cost: 82, ws: 140, ret: 250, mrp: 350 },
-                    '0.5': { cost: 48, ws: 80, ret: 150, mrp: 199 },
-                    '5':   { cost: 340, ws: 550, ret: 850, mrp: 1499 }
+                    '1':   { packCost: 24, ws: 140, ret: 250, mrp: 350 },
+                    '0.5': { packCost: 18, ws: 80, ret: 150, mrp: 199 },
+                    '5':   { packCost: 48, ws: 550, ret: 850, mrp: 1499 }
                 }
             }
         };
@@ -4270,6 +5781,7 @@
                 `;
             }
             updateDilutionCalc();
+            requestAnimationFrame(() => positionCalcGlider(false));
         }
 
         function setCalcQty(val) {
@@ -4277,6 +5789,17 @@
             if (qtyInput) {
                 qtyInput.value = val;
                 updateDilutionCalc();
+            }
+        }
+
+        function syncPackCostInput() {
+            const prodKey = document.getElementById('calcProduct').value;
+            const packSize = document.getElementById('calcPackSize').value;
+            const prod = CALC_PRODUCTS[prodKey];
+            const packCostInput = document.getElementById('calcPackCost');
+            if (prod && packCostInput) {
+                const packSpec = prod.packs[packSize] || prod.packs['1'];
+                packCostInput.value = packSpec.packCost;
             }
         }
 
@@ -4290,6 +5813,12 @@
                 ratioSlider.value = prod.defaultRatio;
                 ratioSlider.disabled = (prod.minRatio === prod.maxRatio);
             }
+            syncPackCostInput();
+            updateDilutionCalc();
+        }
+
+        function onCalcPackSizeChange() {
+            syncPackCostInput();
             updateDilutionCalc();
         }
 
@@ -4301,10 +5830,14 @@
             const packSize = document.getElementById('calcPackSize').value;
             const packLitres = parseFloat(packSize);
             const ratio = parseInt(document.getElementById('calcRatio').value, 10) || prod.defaultRatio;
+            const packCostInput = document.getElementById('calcPackCost');
+            const customPackRaw = packCostInput ? parseFloat(packCostInput.value) : NaN;
+            const packSpec = prod.packs[packSize] || prod.packs['1'];
+            const packCostPerUnit = (!isNaN(customPackRaw) && customPackRaw >= 0) ? customPackRaw : packSpec.packCost;
 
             document.getElementById('calcRatioText').textContent = '1:' + ratio;
 
-            // Total yield per 1 kg concentrate = (1 + ratio) litres (for 1:9 with 0.5kg salt + 8.5L water -> 10L total)
+            // Total yield per 1 kg concentrate = (1 + ratio) litres
             const yieldPerKg = 1 + ratio;
             let totalLitres = 0;
             let concentrateKg = 0;
@@ -4320,7 +5853,7 @@
             const saltGramsTotal = concentrateKg * prod.saltPerKg;
             const waterLitres = Math.max(0, totalLitres - concentrateKg - (saltGramsTotal / 1000));
 
-            // Slab rate lookup
+            // Bulk slab rate lookup based on concentrate Kg needed
             let slabRate = prod.slabs[prod.slabs.length - 1].rate;
             for (const s of prod.slabs) {
                 if (concentrateKg >= s.min) {
@@ -4329,11 +5862,20 @@
                 }
             }
 
-            const concCost = concentrateKg * slabRate;
-            const totalUnits = packLitres > 0 ? Math.floor(totalLitres / packLitres) : 0;
-            const packSpec = prod.packs[packSize] || prod.packs['1'];
+            // Dynamic liquid costing from actual slab rate, ratio & salt
+            const rawChemPerLitre = yieldPerKg > 0 ? slabRate / yieldPerKg : 0;
+            const saltCostPerLitre = yieldPerKg > 0 ? ((prod.saltPerKg / 1000) * SALT_RATE_PER_KG) / yieldPerKg : 0;
+            const liquidCostPerLitre = rawChemPerLitre + saltCostPerLitre;
 
-            const totalCost = totalUnits * packSpec.cost;
+            const chemCostPerUnit = rawChemPerLitre * packLitres;
+            const saltCostPerUnit = saltCostPerLitre * packLitres;
+            const dynamicUnitCost = chemCostPerUnit + saltCostPerUnit + packCostPerUnit;
+
+            const concCost = concentrateKg * slabRate;
+            const saltCostTotal = (saltGramsTotal / 1000) * SALT_RATE_PER_KG;
+            const totalUnits = packLitres > 0 ? Math.floor(totalLitres / packLitres) : 0;
+
+            const totalCost = totalUnits * dynamicUnitCost;
             const wsRev = totalUnits * packSpec.ws;
             const retRev = totalUnits * packSpec.ret;
             const mrpTotal = totalUnits * packSpec.mrp;
@@ -4353,21 +5895,55 @@
             document.getElementById('resSaltGrams').textContent = saltGramsTotal >= 1000
                 ? (saltGramsTotal / 1000).toFixed(2).replace(/\.00$/, '') + ' Kg'
                 : Math.round(saltGramsTotal) + ' g';
-            document.getElementById('resConcCost').textContent = 'Raw Chem: ' + formatINR(concCost);
+            document.getElementById('resConcCost').textContent = prod.saltPerKg > 0
+                ? 'Chem: ' + formatINR(concCost) + ' • Salt: ' + formatINR(saltCostTotal)
+                : 'No Salt • Chem: ' + formatINR(concCost);
+
+            // Live Cost Breakdown Strip
+            const bdLiq = document.getElementById('bdLiquidPerL');
+            const bdChem = document.getElementById('bdChemPerUnit');
+            const bdSalt = document.getElementById('bdSaltPerUnit');
+            const bdPack = document.getElementById('bdPackPerUnit');
+            const bdFinal = document.getElementById('bdFinalUnitCost');
+            if (bdLiq) bdLiq.textContent = '₹' + liquidCostPerLitre.toFixed(2);
+            if (bdChem) bdChem.textContent = '₹' + chemCostPerUnit.toFixed(2);
+            if (bdSalt) bdSalt.textContent = '₹' + saltCostPerUnit.toFixed(2);
+            if (bdPack) bdPack.textContent = '₹' + packCostPerUnit.toFixed(2);
+            if (bdFinal) bdFinal.textContent = '₹' + dynamicUnitCost.toFixed(2);
 
             document.getElementById('resTotalCost').textContent = formatINR(totalCost);
-            document.getElementById('resUnitCost').textContent = '₹' + packSpec.cost + ' / unit (with pack)';
-            document.getElementById('resWholesaleProfit').textContent = formatINR(wsProfit);
+            document.getElementById('resUnitCost').textContent = '₹' + dynamicUnitCost.toFixed(2) + ' / unit (with pack)';
+
+            const wsProfitEl = document.getElementById('resWholesaleProfit');
+            wsProfitEl.textContent = (wsProfit < 0 ? '-' : '') + formatINR(Math.abs(wsProfit));
+            wsProfitEl.style.color = wsProfit >= 0 ? '#D97706' : '#DC2626';
             document.getElementById('resWholesaleRev').textContent = 'Sale: ' + formatINR(wsRev);
-            document.getElementById('resRetailProfit').textContent = formatINR(retProfit);
+
+            const retProfitEl = document.getElementById('resRetailProfit');
+            retProfitEl.textContent = (retProfit < 0 ? '-' : '') + formatINR(Math.abs(retProfit));
+            retProfitEl.style.color = retProfit >= 0 ? '#059669' : '#DC2626';
             document.getElementById('resRetailRev').textContent = 'Sale: ' + formatINR(retRev);
+
             document.getElementById('resMrpValue').textContent = formatINR(mrpTotal);
-            document.getElementById('resMarginPct').textContent = '+' + marginPct + '% Retail Margin';
+            const marginEl = document.getElementById('resMarginPct');
+            marginEl.textContent = (marginPct >= 0 ? '+' : '') + marginPct + '% Retail Margin';
+            marginEl.className = 'calc-metric-sub ' + (marginPct >= 40 ? 'margin-status-good' : (marginPct >= 0 ? 'margin-status-warn' : 'margin-status-loss'));
 
             document.getElementById('calcNoteText').innerHTML = '<i class="fas fa-info-circle" style="color: var(--logo-cyan);"></i> ' + prod.note;
 
             const waMsg = `Hello Khushali Chemicals, mujhe ${prod.name} (${totalLitres.toFixed(1).replace(/\.0$/, '')} Litres / ${totalUnits} ${packLabel}) banana hai. Concentrate required: ${concentrateKg.toFixed(2)} Kg (1:${ratio} ratio). Please rate & dispatch details bhejein.`;
             document.getElementById('calcWaBtn').href = 'https://wa.me/918905878950?text=' + encodeURIComponent(waMsg);
+
+            if (!PREFERS_REDUCED_MOTION && window.__calcReady) {
+                ['resTotalLitres', 'resConcentrateKg', 'resWaterLitres', 'resSaltGrams', 'resTotalCost', 'resWholesaleProfit', 'resRetailProfit', 'resMrpValue'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.classList.remove('calc-value-pop');
+                    void el.offsetWidth;
+                    el.classList.add('calc-value-pop');
+                });
+            }
+            window.__calcReady = true;
         }
 
         // Form Submission to WhatsApp
@@ -4387,6 +5963,419 @@
                          `*Message / Quantity:* ${encodeURIComponent(message || 'Please send price details')}`;
 
             window.open(`https://wa.me/918905878950?text=${text}`, '_blank');
+        }
+
+        // ===================================================================
+        // ===== APPLE-STYLE MOTION ENGINE (60FPS VANILLA JS) =====
+        // ===================================================================
+
+        const REVEAL_SELECTORS = [
+            '.section-header',
+            '.stat-card',
+            '.owner-hero-panel',
+            '.team-card',
+            '.product-card',
+            '.bottle-card',
+            '.dilution-calc-card',
+            '.calc-metric-box',
+            '.table-card',
+            '.profit-calculator-clean',
+            '.profit-stat-card',
+            '.sop-controls-panel',
+            '.sop-card',
+            '.golden-rules-card',
+            '.golden-rule-item',
+            '.contact-card-info',
+            '.contact-form-card',
+            '.contact-row-entry'
+        ].join(', ');
+
+        function animateCountUp(el) {
+            if (!el || el.dataset.counted === 'true') return;
+            const raw = (el.dataset.originalText || el.textContent).trim();
+            el.dataset.originalText = raw;
+
+            // Only animate simple numeric stat patterns like 12+, 20+, 18%, 1:100
+            const ratioMatch = raw.match(/^(\d+):(\d+)$/);
+            const numMatch = raw.match(/^([^0-9]*)(\d+(?:\.\d+)?)([^0-9]*)$/);
+            if (!ratioMatch && !numMatch) return;
+
+            el.dataset.counted = 'true';
+            if (PREFERS_REDUCED_MOTION) return;
+
+            const duration = 1100;
+            const start = performance.now();
+
+            function easeOutExpo(t) {
+                return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            }
+
+            function step(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = easeOutExpo(progress);
+                if (ratioMatch) {
+                    const left = ratioMatch[1];
+                    const rightTarget = parseInt(ratioMatch[2], 10);
+                    el.textContent = left + ':' + Math.round(rightTarget * eased);
+                } else {
+                    const prefix = numMatch[1];
+                    const target = parseFloat(numMatch[2]);
+                    const suffix = numMatch[3];
+                    const val = numMatch[2].includes('.')
+                        ? (target * eased).toFixed(1)
+                        : Math.round(target * eased);
+                    el.textContent = prefix + val + suffix;
+                }
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.textContent = raw;
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function ensureRevealObserver() {
+            if (revealObserver) return revealObserver;
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    el.classList.add('is-revealed');
+                    if (el.classList.contains('stat-card')) {
+                        const statNum = el.querySelector('.stat-number');
+                        if (statNum) animateCountUp(statNum);
+                    }
+                    // Clear stagger delay after reveal so hover transitions stay snappy
+                    setTimeout(() => {
+                        el.classList.add('reveal-done');
+                    }, 950);
+                    revealObserver.unobserve(el);
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -30px 0px'
+            });
+            return revealObserver;
+        }
+
+        function prepareTabAnimations(panel) {
+            if (!panel) return;
+            const obs = ensureRevealObserver();
+
+            // Reset & re-arm stat count-ups when revisiting tab
+            panel.querySelectorAll('.stat-number').forEach(sn => {
+                if (!sn.dataset.originalText) sn.dataset.originalText = sn.textContent.trim();
+                sn.dataset.counted = 'false';
+                sn.textContent = sn.dataset.originalText;
+            });
+
+            // Assign Apple staggered reveal delays within each parent group
+            const items = Array.from(panel.querySelectorAll(REVEAL_SELECTORS)).filter(el => {
+                return el.style.display !== 'none';
+            });
+
+            const parentCounters = new Map();
+            items.forEach(el => {
+                // Clear old state to replay cleanly on tab switch
+                el.classList.remove('is-revealed', 'reveal-done', 'sop-pop-in');
+                if (PREFERS_REDUCED_MOTION) {
+                    el.classList.add('is-revealed', 'reveal-done');
+                    return;
+                }
+                el.classList.add('reveal-item');
+                const parent = el.parentElement;
+                const idx = parentCounters.get(parent) || 0;
+                parentCounters.set(parent, idx + 1);
+                const delay = Math.min(idx * 65, 420);
+                el.style.setProperty('--reveal-delay', delay + 'ms');
+                obs.observe(el);
+            });
+
+            // Stagger table rows subtly in Price List tab
+            const tableRows = Array.from(panel.querySelectorAll('.aesthetic-table tbody tr'));
+            tableRows.forEach((tr, idx) => {
+                tr.classList.remove('is-revealed');
+                if (PREFERS_REDUCED_MOTION) {
+                    tr.classList.add('is-revealed');
+                    return;
+                }
+                tr.classList.add('row-reveal');
+                tr.style.setProperty('--reveal-delay', Math.min(idx * 28, 360) + 'ms');
+                obs.observe(tr);
+            });
+
+            // Trigger immediate reveal check for items already inside viewport
+            requestAnimationFrame(() => {
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                items.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < vh * 0.96 && rect.bottom > 0) {
+                        el.classList.add('is-revealed');
+                        if (el.classList.contains('stat-card')) {
+                            const sn = el.querySelector('.stat-number');
+                            if (sn) animateCountUp(sn);
+                        }
+                        setTimeout(() => el.classList.add('reveal-done'), 950);
+                        obs.unobserve(el);
+                    }
+                });
+            });
+        }
+
+        // Helper: map value from [inMin, inMax] -> [0, 1] clamped with smoothstep
+        function smoothRange(val, inMin, inMax) {
+            const t = Math.min(1, Math.max(0, (val - inMin) / (inMax - inMin)));
+            return t * t * (3 - 2 * t);
+        }
+
+        // Scroll-Scrubbed 4-Stage Kinetic Product Splash Showcase
+        function updateKineticShowcase() {
+            const track = document.getElementById('kineticTrack');
+            if (!track || currentTabId !== 'tab-home' || PREFERS_REDUCED_MOTION) return;
+
+            const shell = document.querySelector('.sticky-nav-shell');
+            if (shell) {
+                const h = Math.round(shell.getBoundingClientRect().height);
+                document.documentElement.style.setProperty('--sticky-header-h', h + 'px');
+            }
+
+            const rect = track.getBoundingClientRect();
+            const headerH = shell ? shell.getBoundingClientRect().height : 130;
+            const scrollable = Math.max(1, track.offsetHeight - (window.innerHeight - headerH));
+            const p = Math.min(1, Math.max(0, (headerH - rect.top) / scrollable));
+
+            const f1 = document.getElementById('kf1');
+            const f2 = document.getElementById('kf2');
+            const f3 = document.getElementById('kf3');
+            const f4 = document.getElementById('kf4');
+            const framesWrap = document.getElementById('kineticFrames');
+            const leftCall = document.getElementById('kCalloutLeft');
+            const rightCall = document.getElementById('kCalloutRight');
+            const scrollCue = document.getElementById('kScrollCue');
+            const finaleCta = document.getElementById('kFinaleCta');
+            const railFill = document.getElementById('kRailFill');
+            const stepLabel = document.getElementById('kStepLabel');
+
+            // Crossfade sequence across 4 pixel-locked studio renders
+            const o2 = smoothRange(p, 0.12, 0.30);
+            const o3 = smoothRange(p, 0.38, 0.58);
+            const o4 = smoothRange(p, 0.68, 0.88);
+
+            if (f1) f1.style.opacity = String(1 - o2 * 0.9);
+            if (f2) f2.style.opacity = String(o2 * (1 - o3));
+            if (f3) f3.style.opacity = String(o3 * (1 - o4));
+            if (f4) f4.style.opacity = String(o4);
+
+            // Subtle cinema push-in zoom as splash builds
+            if (framesWrap) {
+                const zoom = 1 + (p * 0.085);
+                framesWrap.style.transform = `scale(${zoom.toFixed(4)})`;
+            }
+
+            const ty = window.innerWidth <= 960 ? '0%' : '-50%';
+
+            // Stage 2 left callout ("KINETIC PURITY.")
+            if (leftCall) {
+                const leftIn = smoothRange(p, 0.14, 0.26);
+                const leftOut = 1 - smoothRange(p, 0.38, 0.48);
+                const alpha = leftIn * leftOut;
+                const tx = (1 - leftIn) * -36 - (1 - leftOut) * 18;
+                leftCall.style.opacity = alpha.toFixed(3);
+                leftCall.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty}, 0)`;
+            }
+
+            // Stage 3 right callout ("UP TO 1:100.")
+            if (rightCall) {
+                const rightIn = smoothRange(p, 0.44, 0.56);
+                const rightOut = 1 - smoothRange(p, 0.72, 0.84);
+                const alpha = rightIn * rightOut;
+                const tx = (1 - rightIn) * 36 + (1 - rightOut) * 18;
+                rightCall.style.opacity = alpha.toFixed(3);
+                rightCall.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty}, 0)`;
+            }
+
+            // Scroll cue fades cleanly once user starts scrolling
+            if (scrollCue) {
+                scrollCue.style.opacity = String(Math.max(0, 1 - smoothRange(p, 0.02, 0.15)));
+            }
+
+            // Stage 4 bottom finale CTAs glide up cleanly
+            if (finaleCta) {
+                const ctaIn = smoothRange(p, 0.74, 0.90);
+                finaleCta.style.opacity = ctaIn.toFixed(3);
+                finaleCta.style.transform = `translate3d(-50%, ${((1 - ctaIn) * 26).toFixed(1)}px, 0)`;
+                finaleCta.classList.toggle('is-interactive', ctaIn > 0.35);
+            }
+
+            // Right-edge minimal progress rail & stage counter
+            if (railFill) {
+                railFill.style.transform = `scaleY(${Math.max(0.08, p).toFixed(3)})`;
+            }
+            if (stepLabel) {
+                const stageNum = p < 0.25 ? '01' : (p < 0.52 ? '02' : (p < 0.78 ? '03' : '04'));
+                stepLabel.textContent = `${stageNum} / 04`;
+            }
+        }
+
+        // Scroll Progress Hairline + Frosted Sticky Nav + Kinetic Stage + Relative Hero Parallax
+        let scrollTicking = false;
+        function updateScrollEffects() {
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const shell = document.querySelector('.sticky-nav-shell');
+            const progressBar = document.getElementById('scrollProgressBar');
+
+            if (shell) {
+                shell.classList.toggle('is-scrolled', scrollY > 18);
+            }
+
+            if (progressBar) {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+                progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+            }
+
+            // Drive scroll-scrubbed kinetic splash stage on Home
+            updateKineticShowcase();
+
+            // Subtle relative parallax on existing Home hero banner (only as user scrolls past it)
+            if (!PREFERS_REDUCED_MOTION && currentTabId === 'tab-home') {
+                const heroBanner = document.querySelector('#tab-home .hero-banner');
+                const heroCopy = document.querySelector('#tab-home .hero-copy-col');
+                const heroCard = document.querySelector('#tab-home .hero-logo-card');
+                if (heroBanner) {
+                    const rect = heroBanner.getBoundingClientRect();
+                    const pastTop = Math.max(0, Math.min(480, 120 - rect.top));
+                    if (heroCopy) {
+                        const copyOpacity = Math.max(0.55, 1 - pastTop / 950);
+                        heroCopy.style.transform = `translate3d(0, ${(pastTop * 0.1).toFixed(1)}px, 0)`;
+                        heroCopy.style.opacity = copyOpacity.toFixed(3);
+                    }
+                    if (heroCard && !heroCard.classList.contains('is-tilting')) {
+                        const s = Math.max(0.94, 1 - pastTop / 4200);
+                        heroCard.style.transform = `translate3d(0, ${(pastTop * 0.14).toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+                    }
+                }
+            }
+        }
+
+        function onScrollRAF() {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+                updateScrollEffects();
+                scrollTicking = false;
+            });
+        }
+
+        // Apple 3D gentle tilt + specular sheen (desktop fine pointer only)
+        function init3DTiltCards() {
+            if (PREFERS_REDUCED_MOTION) return;
+            const supportsHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (!supportsHover) return;
+
+            const tiltTargets = document.querySelectorAll(
+                '.hero-logo-card, .stat-card, .product-card, .bottle-card, .team-card, .owner-avatar-card, .profit-stat-card'
+            );
+
+            tiltTargets.forEach(card => {
+                card.classList.add('tilt-card');
+                let rafId = null;
+                const maxTilt = card.classList.contains('hero-logo-card') ? 6 : 3.5;
+
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const px = (x / rect.width) - 0.5;
+                    const py = (y / rect.height) - 0.5;
+
+                    if (rafId) cancelAnimationFrame(rafId);
+                    rafId = requestAnimationFrame(() => {
+                        card.classList.add('is-tilting');
+                        card.style.setProperty('--mx', x + 'px');
+                        card.style.setProperty('--my', y + 'px');
+                        card.style.transform = `perspective(900px) rotateX(${(-py * maxTilt).toFixed(2)}deg) rotateY(${(px * maxTilt).toFixed(2)}deg) translateY(-4px)`;
+                    });
+                });
+
+                card.addEventListener('pointerleave', () => {
+                    if (rafId) cancelAnimationFrame(rafId);
+                    card.classList.remove('is-tilting');
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // Apple frosted-glass image quick-view lightbox
+        function openAppleLightbox(src, caption) {
+            const modal = document.getElementById('appleLightbox');
+            const img = document.getElementById('appleLightboxImg');
+            const cap = document.getElementById('appleLightboxCaption');
+            if (!modal || !img) return;
+            img.src = src;
+            img.alt = caption || 'Product preview';
+            if (cap) cap.textContent = caption || '';
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAppleLightbox() {
+            const modal = document.getElementById('appleLightbox');
+            if (!modal) return;
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function initImageLightbox() {
+            const selector = '.product-photo-frame img, .bottle-photo-frame img, .team-avatar-ring img, .owner-avatar-frame img';
+            document.querySelectorAll(selector).forEach(img => {
+                img.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const card = img.closest('.product-card, .bottle-card, .team-card, .owner-avatar-card');
+                    let caption = img.alt || '';
+                    if (card) {
+                        const titleEl = card.querySelector('.product-card-title, .bottle-card-name, .team-member-name');
+                        if (titleEl) caption = titleEl.textContent.trim();
+                    }
+                    openAppleLightbox(img.currentSrc || img.src, caption);
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeAppleLightbox();
+                    closeMobileNav();
+                }
+            });
+        }
+
+        // Hide floating WhatsApp pill smoothly when footer CTA is on screen
+        function initFooterFabObserver() {
+            const footer = document.querySelector('.clean-footer');
+            const fab = document.querySelector('.wa-float');
+            if (!footer || !fab || !('IntersectionObserver' in window)) return;
+
+            const fabObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    fab.classList.toggle('is-hidden-near-footer', entry.isIntersecting);
+                });
+            }, { threshold: 0.15 });
+            fabObs.observe(footer);
+        }
+
+        function initAppleMotionSystem() {
+            window.addEventListener('scroll', onScrollRAF, { passive: true });
+            window.addEventListener('resize', () => {
+                const activeBtn = document.querySelector('.tab-btn.active');
+                if (activeBtn) positionTabGlider(activeBtn, true);
+                positionCalcGlider(true);
+                updateScrollEffects();
+            }, { passive: true });
+
+            init3DTiltCards();
+            initImageLightbox();
+            initFooterFabObserver();
         }
     </script>
 </body>
