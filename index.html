@@ -3154,14 +3154,14 @@
             z-index: 0;
         }
 
-        /* Extend scroll runway so all 60 frames scrub smoothly */
+        /* Extend scroll runway so all 24 frames scrub smoothly */
         .kinetic-scroll-track {
-            height: 410vh;
+            height: 300vh;
         }
 
         @media (max-width: 768px) {
             .kinetic-scroll-track {
-                height: 320vh;
+                height: 240vh;
             }
             .kinetic-loader-pill {
                 top: 16px;
@@ -3486,7 +3486,7 @@
         }
 
         @media (max-width: 768px) {
-            .kinetic-scroll-track { height: 320vh; }
+            .kinetic-scroll-track { height: 240vh; }
             .kinetic-poster-fallback { object-fit: cover; }
             .kinetic-stage-badge { top: 16px; left: 16px; font-size: 0.62rem; padding: 5px 11px; }
             .kinetic-progress-rail { right: 12px; }
@@ -3704,24 +3704,19 @@
         <!-- ==================== TAB 1: HOME & OVERVIEW ==================== -->
         <section id="tab-home" class="tab-panel active">
 
-            <!-- FULL-BLEED 60-FRAME KINETIC PRODUCT SPLASH SHOWCASE (CANVAS SCROLL-SCRUBBED) -->
+            <!-- FULL-BLEED 24-FRAME KINETIC PRODUCT SPLASH SHOWCASE (CANVAS SCROLL-SCRUBBED) -->
             <div class="kinetic-fullbleed" id="kineticShowcase">
                 <div class="kinetic-scroll-track" id="kineticTrack">
                     <div class="kinetic-sticky-stage">
                         <div class="kinetic-stage-frames" id="kineticFrames">
                             <img src="images/kinetic_frames/frame_001.jpg" alt="Khushali Chemicals Raw Concentrate Cans" class="kinetic-poster-fallback" id="kineticPoster" decoding="sync">
-                            <canvas id="kineticCanvas" class="kinetic-canvas" aria-label="60-frame product transformation splash animation"></canvas>
+                            <canvas id="kineticCanvas" class="kinetic-canvas" aria-label="24-frame Khushali Chemicals product transformation splash animation"></canvas>
                         </div>
 
                         <div class="kinetic-vignette" aria-hidden="true"></div>
 
                         <div class="kinetic-stage-badge">
                             <i class="fas fa-wand-magic-sparkles"></i> Khushali Chemicals • Jaipur
-                        </div>
-
-                        <div class="kinetic-loader-pill" id="kineticLoaderPill" aria-hidden="true">
-                            <span class="kinetic-loader-dot"></span>
-                            <span id="kineticLoaderText">LOADING 1 / 60</span>
                         </div>
 
                         <div class="kinetic-overlay">
@@ -3736,18 +3731,6 @@
                                 <h2 class="kinetic-headline">Up To<br>1:100.</h2>
                                 <p class="kinetic-sub">Watch raw concentrate ignite into crystal-clear cleaning power — built for maximum profit margins.</p>
                             </div>
-                        </div>
-
-                        <div class="kinetic-progress-rail" aria-hidden="true">
-                            <span class="kinetic-step-label" id="kStepLabel">01 / 60</span>
-                            <div class="kinetic-rail-track">
-                                <div class="kinetic-rail-fill" id="kRailFill"></div>
-                            </div>
-                        </div>
-
-                        <div class="kinetic-scroll-cue" id="kScrollCue">
-                            <span>Scroll To Transform (60 Frames)</span>
-                            <i class="fas fa-chevron-down"></i>
                         </div>
 
                         <div class="kinetic-finale-cta" id="kFinaleCta">
@@ -6191,9 +6174,9 @@
         }
 
         // ===================================================================
-        // ===== 60-FRAME APPLE-STYLE CANVAS SCROLL SCRUBBER =====
+        // ===== 24-FRAME APPLE-STYLE CANVAS SCROLL SCRUBBER =====
         // ===================================================================
-        const KINETIC_TOTAL_FRAMES = 60;
+        const KINETIC_TOTAL_FRAMES = 24;
         const kineticImages = new Array(KINETIC_TOTAL_FRAMES);
         let kineticLoadedCount = 0;
         let kineticTargetFrame = 0;
@@ -6224,7 +6207,6 @@
             if (kineticImages[idx] && kineticImages[idx].complete && kineticImages[idx].naturalWidth > 0) {
                 return kineticImages[idx];
             }
-            // Fallback smoothly to closest already-loaded frame while streaming
             for (let d = 1; d < KINETIC_TOTAL_FRAMES; d++) {
                 const lo = idx - d;
                 const hi = idx + d;
@@ -6258,7 +6240,6 @@
             const imgRatio = iw / ih;
             const canvasRatio = cw / ch;
 
-            // Keep all 7 cans/bottles nicely framed on desktop; balanced cover crop on tall mobile
             let dw, dh, dx, dy;
             if (canvasRatio >= 1.15) {
                 if (canvasRatio > imgRatio) {
@@ -6269,7 +6250,6 @@
                     dh = cw / imgRatio;
                 }
             } else {
-                // On narrow portrait phones, zoom softly so products fill nicely without tiny strip
                 dw = Math.max(cw, ch * imgRatio * 0.62);
                 dh = dw / imgRatio;
             }
@@ -6288,18 +6268,13 @@
                 if (Math.abs(diff) < 0.04) {
                     kineticDisplayedFrame = kineticTargetFrame;
                 } else {
-                    kineticDisplayedFrame += diff * 0.16;
+                    kineticDisplayedFrame += diff * 0.18;
                 }
 
                 const rounded = Math.max(0, Math.min(KINETIC_TOTAL_FRAMES - 1, Math.round(kineticDisplayedFrame)));
                 if (rounded !== kineticLastDrawn) {
                     drawKineticFrame(rounded);
                     kineticLastDrawn = rounded;
-                }
-
-                const stepLabel = document.getElementById('kStepLabel');
-                if (stepLabel) {
-                    stepLabel.textContent = `${String(rounded + 1).padStart(2, '0')} / ${KINETIC_TOTAL_FRAMES}`;
                 }
 
                 if (Math.abs(kineticTargetFrame - kineticDisplayedFrame) >= 0.04) {
@@ -6311,16 +6286,12 @@
             kineticLerpRAF = requestAnimationFrame(tick);
         }
 
-        function initKinetic60Frames() {
+        function initKineticFrames() {
             const canvas = document.getElementById('kineticCanvas');
             if (!canvas) return;
             resizeKineticCanvas();
 
-            const loaderPill = document.getElementById('kineticLoaderPill');
-            const loaderText = document.getElementById('kineticLoaderText');
-
-            // Priority order: hero frame 0 -> key transformation frames -> remaining frames
-            const priority = [0, 14, 29, 44, 59];
+            const priority = [0, 6, 11, 17, 23];
             const order = [...priority];
             for (let i = 0; i < KINETIC_TOTAL_FRAMES; i++) {
                 if (!priority.includes(i)) order.push(i);
@@ -6337,14 +6308,8 @@
                 img.onload = () => {
                     kineticImages[idx] = img;
                     kineticLoadedCount++;
-                    if (loaderText) {
-                        loaderText.textContent = `LOADING ${kineticLoadedCount} / ${KINETIC_TOTAL_FRAMES}`;
-                    }
                     if (kineticLoadedCount === 1 || idx === Math.round(kineticDisplayedFrame)) {
                         drawKineticFrame(Math.round(kineticDisplayedFrame));
-                    }
-                    if (kineticLoadedCount >= KINETIC_TOTAL_FRAMES && loaderPill) {
-                        loaderPill.classList.add('is-done');
                     }
                     loadNext();
                 };
@@ -6358,7 +6323,7 @@
             for (let c = 0; c < MAX_CONCURRENT; c++) loadNext();
         }
 
-        // Scroll-Scrubbed 60-Frame Kinetic Product Transformation Showcase
+        // Scroll-Scrubbed 24-Frame Kinetic Product Transformation Showcase
         function updateKineticShowcase() {
             const track = document.getElementById('kineticTrack');
             if (!track || currentTabId !== 'tab-home') return;
@@ -6371,7 +6336,7 @@
 
             if (PREFERS_REDUCED_MOTION) {
                 resizeKineticCanvas();
-                drawKineticFrame(59);
+                drawKineticFrame(KINETIC_TOTAL_FRAMES - 1);
                 return;
             }
 
@@ -6381,15 +6346,12 @@
             const p = Math.min(1, Math.max(0, (headerH - rect.top) / scrollable));
             kineticProgress = p;
 
-            // Map scroll progress 0..1 smoothly onto frames 0..59
             kineticTargetFrame = p * (KINETIC_TOTAL_FRAMES - 1);
             startKineticLerpLoop();
 
             const leftCall = document.getElementById('kCalloutLeft');
             const rightCall = document.getElementById('kCalloutRight');
-            const scrollCue = document.getElementById('kScrollCue');
             const finaleCta = document.getElementById('kFinaleCta');
-            const railFill = document.getElementById('kRailFill');
 
             const ty = window.innerWidth <= 960 ? '0%' : '-50%';
 
@@ -6413,22 +6375,12 @@
                 rightCall.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty}, 0)`;
             }
 
-            // Scroll cue fades cleanly once user starts scrubbing
-            if (scrollCue) {
-                scrollCue.style.opacity = String(Math.max(0, 1 - smoothRange(p, 0.02, 0.12)));
-            }
-
             // Finale CTA buttons appear when finished retail bottles emerge on golden pedestal
             if (finaleCta) {
                 const ctaIn = smoothRange(p, 0.76, 0.90);
                 finaleCta.style.opacity = ctaIn.toFixed(3);
                 finaleCta.style.transform = `translate3d(-50%, ${((1 - ctaIn) * 26).toFixed(1)}px, 0)`;
                 finaleCta.classList.toggle('is-interactive', ctaIn > 0.35);
-            }
-
-            // Right-edge minimal progress rail
-            if (railFill) {
-                railFill.style.transform = `scaleY(${Math.max(0.02, p).toFixed(3)})`;
             }
         }
 
@@ -6589,7 +6541,7 @@
                 updateScrollEffects();
             }, { passive: true });
 
-            initKinetic60Frames();
+            initKineticFrames();
             init3DTiltCards();
             initImageLightbox();
             initFooterFabObserver();
