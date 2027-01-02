@@ -2,17 +2,113 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://khushalichemical.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <loc>https://www.khushalichemical.com/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://khushalichemical.com/images/kinetic_frames/frame_024.jpg</image:loc>
+      <image:loc>https://www.khushalichemical.com/images/kinetic_frames/frame_024.jpg</image:loc>
       <image:title>Khushali Chemicals Jaipur — Ready Cleaning Chemical Concentrates &amp; Bottles</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://khushalichemical.com/logo.png</image:loc>
+      <image:loc>https://www.khushalichemical.com/logo.png</image:loc>
       <image:title>Khushali Chemicals Jaipur Logo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/white-phenyl-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_white_phenyl.jpg</image:loc>
+      <image:title>White Phenyl Concentrate (1:30 - 1:60)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_colour_phenyl.jpg</image:loc>
+      <image:title>Colour Phenyl Concentrate Rose &amp; Lemon (1:30 - 1:60)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/black-phenyl-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_black_phenyl.jpg</image:loc>
+      <image:title>Black Phenyl Concentrate No Salt (1:6 - 1:9)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/floor-cleaner-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_floor_cleaner.jpg</image:loc>
+      <image:title>Floor Cleaner Concentrate Lizol Type (1:40 - 1:80)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/toilet-cleaner-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_toilet_cleaner.jpg</image:loc>
+      <image:title>Toilet Cleaner Concentrate (1:6 - 1:12)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_bathroom_cleaner.jpg</image:loc>
+      <image:title>Bathroom Cleaner Concentrate (1:4 - 1:9)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/dishwash-gel-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_dishwash.jpg</image:loc>
+      <image:title>Dishwash Gel Concentrate (1:9 - 1:30)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/handwash-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_handwash.jpg</image:loc>
+      <image:title>Liquid Handwash Concentrate (1:9 - 1:30)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/fabric-car-wash-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_fabric_wash.jpg</image:loc>
+      <image:title>Fabric Wash Liquid Detergent Concentrate (1:9 - 1:30)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_car_wash.jpg</image:loc>
+      <image:title>Car Wash Shampoo Concentrate (1:9 - 1:30)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.khushalichemical.com/glass-room-freshener-concentrate.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_glass_cleaner.jpg</image:loc>
+      <image:title>Glass Cleaner Concentrate Colin Type (1:80 - 1:100)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.khushalichemical.com/images/prod_room_freshner.jpg</image:loc>
+      <image:title>Room Freshener Concentrate (1:15 - 1:20)</image:title>
     </image:image>
   </url>
 </urlset>

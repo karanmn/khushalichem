@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://khushalichemical.com/sitemap.xml
+Sitemap: https://www.khushalichemical.com/sitemap.xml
