@@ -4583,6 +4583,212 @@
             }
         }
 
+        /* ----- Margin Calculator: Custom Concentrate Price & Quality Meter ----- */
+        .calc-inputs-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 14px 16px !important;
+        }
+
+        @media (max-width: 960px) {
+            .calc-inputs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .calc-inputs-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+        }
+
+        .calc-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .calc-reset-mini {
+            border: none;
+            background: rgba(219, 34, 92, 0.1);
+            color: var(--logo-magenta);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .calc-reset-mini:hover {
+            background: var(--logo-magenta);
+            color: #FFFFFF;
+            transform: scale(1.04);
+        }
+
+        .quality-meter-card {
+            background: #FAF9F5;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 13px 16px;
+            margin-top: 14px;
+            margin-bottom: 12px;
+            scroll-margin-top: 185px;
+        }
+
+        .qm-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .qm-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .qm-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qm-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            background: #059669;
+            transition: background 0.25s ease, transform 0.25s var(--ease-apple-pop);
+        }
+
+        .qm-badge.q-best { background: #059669; }
+        .qm-badge.q-extra { background: #047857; }
+        .qm-badge.q-average { background: #0284C7; }
+        .qm-badge.q-moderate { background: #D97706; }
+        .qm-badge.q-low { background: #DC2626; }
+
+        .qm-rec-note {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .qm-track-wrap {
+            position: relative;
+            height: 14px;
+            margin: 4px 0 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .qm-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+            background: #E4E4E7;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+        }
+
+        .qm-seg {
+            height: 100%;
+            transition: width 0.35s var(--ease-apple);
+        }
+
+        .qm-seg-best { background: linear-gradient(90deg, #047857, #10B981); }
+        .qm-seg-average { background: #0EA5E9; }
+        .qm-seg-moderate { background: #F59E0B; }
+        .qm-seg-low { background: linear-gradient(90deg, #F87171, #DC2626); }
+
+        .qm-pointer {
+            position: absolute;
+            top: 50%;
+            left: 26%;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 4px solid #059669;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+            transform: translate(-50%, -50%);
+            transition: left 0.22s var(--ease-apple), border-color 0.22s ease;
+            pointer-events: none;
+        }
+
+        .qm-scale-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .qm-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .qm-leg-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.72;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .qm-leg-item.active {
+            opacity: 1;
+            font-weight: 800;
+            color: var(--text-heading);
+            transform: scale(1.04);
+        }
+
+        .qm-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .qm-hint-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-body);
+        }
+
+        @media (max-width: 640px) {
+            .qm-scale-row > .qm-legend {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                padding-top: 6px;
+                margin-top: 4px;
+                border-top: 1px dashed var(--border-light);
+                gap: 10px 14px;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -5697,16 +5903,55 @@
                     </div>
 
                     <div class="form-field" style="margin-bottom: 0;">
-                        <label for="calcRatio">4. Dilution Ratio (1 Kg : Water)</label>
+                        <label for="calcRatio">4. Dilution Ratio (1:5 – 1:100)</label>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <input type="range" id="calcRatio" min="30" max="60" value="30" style="flex: 1; accent-color: var(--logo-magenta);" oninput="updateDilutionCalc()">
+                            <input type="range" id="calcRatio" min="5" max="100" value="30" style="flex: 1; accent-color: var(--logo-magenta);" oninput="updateDilutionCalc()">
                             <span id="calcRatioText" style="font-family: var(--font-mono); font-weight: 800; color: var(--logo-magenta); min-width: 52px;">1:30</span>
                         </div>
                     </div>
 
                     <div class="form-field" style="margin-bottom: 0;">
-                        <label for="calcPackCost">5. Bottle/Pack Cost (₹/unit)</label>
+                        <div class="calc-label-row">
+                            <label for="calcConcPrice" style="margin-bottom: 0;">5. Concentrate Price (₹/kg)</label>
+                            <button type="button" id="calcConcResetBtn" class="calc-reset-mini" style="display: none;" onclick="resetConcPrice()">Reset</button>
+                        </div>
+                        <input type="number" id="calcConcPrice" class="input-clean" value="255" min="1" step="1" title="Custom concentrate rate per kg enter karein" oninput="onCalcConcPriceInput()">
+                    </div>
+
+                    <div class="form-field" style="margin-bottom: 0;">
+                        <label for="calcPackCost">6. Bottle/Pack Cost (₹/unit)</label>
                         <input type="number" id="calcPackCost" class="input-clean" value="5" min="0" step="0.5" title="Enter 0 for loose/bulk liquid cost only" oninput="updateDilutionCalc()">
+                    </div>
+                </div>
+
+                <!-- Dynamic Quality Meter (Mapped to each product's original recommended ratio) -->
+                <div class="quality-meter-card" id="calcQualityMeter">
+                    <div class="qm-top-row">
+                        <div class="qm-title-group">
+                            <span class="qm-title"><i class="fas fa-gauge-high" style="color: var(--logo-magenta);"></i> Quality Meter:</span>
+                            <span class="qm-badge q-best" id="qmBadge">Best</span>
+                            <span class="qm-hint-text" id="qmHintText">Recommended premium strength</span>
+                        </div>
+                        <span class="qm-rec-note" id="qmRecNote">Original Ratio: 1:30 – 1:60</span>
+                    </div>
+                    <div class="qm-track-wrap">
+                        <div class="qm-track" id="qmTrack">
+                            <div class="qm-seg qm-seg-best" id="qmSegBest" style="width: 37%;"></div>
+                            <div class="qm-seg qm-seg-average" id="qmSegAverage" style="width: 12%;"></div>
+                            <div class="qm-seg qm-seg-moderate" id="qmSegModerate" style="width: 9%;"></div>
+                            <div class="qm-seg qm-seg-low" id="qmSegLow" style="width: 42%;"></div>
+                        </div>
+                        <span class="qm-pointer" id="qmPointer"></span>
+                    </div>
+                    <div class="qm-scale-row">
+                        <span>1:5 (Thick / Strong)</span>
+                        <div class="qm-legend">
+                            <span class="qm-leg-item active" data-q="best"><span class="qm-dot" style="background: #059669;"></span> Best</span>
+                            <span class="qm-leg-item" data-q="average"><span class="qm-dot" style="background: #0284C7;"></span> Average</span>
+                            <span class="qm-leg-item" data-q="moderate"><span class="qm-dot" style="background: #D97706;"></span> Moderate</span>
+                            <span class="qm-leg-item" data-q="low"><span class="qm-dot" style="background: #DC2626;"></span> Low</span>
+                        </div>
+                        <span>1:100 (High Dilution)</span>
                     </div>
                 </div>
 
@@ -6952,6 +7197,9 @@
         };
 
         let calcMode = 'litres';
+        let isCustomConcPrice = false;
+        const RATIO_SLIDER_MIN = 5;
+        const RATIO_SLIDER_MAX = 100;
 
         function formatINR(num) {
             return '₹' + Math.round(num).toLocaleString('en-IN');
@@ -7015,16 +7263,33 @@
             }
         }
 
+        function onCalcConcPriceInput() {
+            isCustomConcPrice = true;
+            const resetBtn = document.getElementById('calcConcResetBtn');
+            if (resetBtn) resetBtn.style.display = 'inline-block';
+            updateDilutionCalc();
+        }
+
+        function resetConcPrice() {
+            isCustomConcPrice = false;
+            const resetBtn = document.getElementById('calcConcResetBtn');
+            if (resetBtn) resetBtn.style.display = 'none';
+            updateDilutionCalc();
+        }
+
         function onCalcProductChange() {
             const prodKey = document.getElementById('calcProduct').value;
             const prod = CALC_PRODUCTS[prodKey];
             const ratioSlider = document.getElementById('calcRatio');
             if (prod && ratioSlider) {
-                ratioSlider.min = prod.minRatio;
-                ratioSlider.max = prod.maxRatio;
-                ratioSlider.value = prod.defaultRatio;
-                ratioSlider.disabled = (prod.minRatio === prod.maxRatio);
+                ratioSlider.min = RATIO_SLIDER_MIN;
+                ratioSlider.max = RATIO_SLIDER_MAX;
+                ratioSlider.value = Math.max(RATIO_SLIDER_MIN, Math.min(RATIO_SLIDER_MAX, prod.defaultRatio));
+                ratioSlider.disabled = false;
             }
+            isCustomConcPrice = false;
+            const resetBtn = document.getElementById('calcConcResetBtn');
+            if (resetBtn) resetBtn.style.display = 'none';
             syncPackCostInput();
             updateDilutionCalc();
         }
@@ -7034,6 +7299,91 @@
             updateDilutionCalc();
         }
 
+        function updateQualityMeter(prod, ratio) {
+            const rangeSpan = RATIO_SLIDER_MAX - RATIO_SLIDER_MIN;
+            const clampPct = (v) => Math.max(0, Math.min(100, ((v - RATIO_SLIDER_MIN) / rangeSpan) * 100));
+
+            const optMin = prod.minRatio;
+            const optMax = prod.maxRatio;
+            const optSpan = Math.max(1, optMax - optMin);
+
+            const cutBest = optMin + optSpan * 0.35;
+            const cutAvg = optMin + optSpan * 0.72;
+            const cutMod = optMax;
+
+            const pBestEnd = clampPct(cutBest);
+            const pAvgEnd = clampPct(cutAvg);
+            const pModEnd = clampPct(cutMod);
+
+            const segBest = document.getElementById('qmSegBest');
+            const segAvg = document.getElementById('qmSegAverage');
+            const segMod = document.getElementById('qmSegModerate');
+            const segLow = document.getElementById('qmSegLow');
+            if (segBest) segBest.style.width = Math.max(0, pBestEnd).toFixed(2) + '%';
+            if (segAvg) segAvg.style.width = Math.max(0, pAvgEnd - pBestEnd).toFixed(2) + '%';
+            if (segMod) segMod.style.width = Math.max(0, pModEnd - pAvgEnd).toFixed(2) + '%';
+            if (segLow) segLow.style.width = Math.max(0, 100 - pModEnd).toFixed(2) + '%';
+
+            let qKey = 'best';
+            let badgeClass = 'q-best';
+            let badgeText = 'Best';
+            let hintText = 'Recommended premium quality';
+            let borderColor = '#059669';
+
+            if (ratio < optMin) {
+                qKey = 'best';
+                badgeClass = 'q-extra';
+                badgeText = 'Best (Extra Strong)';
+                hintText = 'Over-concentrated • Premium heavy strength';
+                borderColor = '#047857';
+            } else if (ratio <= cutBest) {
+                qKey = 'best';
+                badgeClass = 'q-best';
+                badgeText = 'Best';
+                hintText = 'Recommended premium quality';
+                borderColor = '#059669';
+            } else if (ratio <= cutAvg) {
+                qKey = 'average';
+                badgeClass = 'q-average';
+                badgeText = 'Average';
+                hintText = 'Balanced quality & cost';
+                borderColor = '#0284C7';
+            } else if (ratio <= cutMod) {
+                qKey = 'moderate';
+                badgeClass = 'q-moderate';
+                badgeText = 'Moderate';
+                hintText = 'Economy mix • Higher yield';
+                borderColor = '#D97706';
+            } else {
+                qKey = 'low';
+                badgeClass = 'q-low';
+                badgeText = 'Low';
+                hintText = 'Over-diluted (below recommended strength)';
+                borderColor = '#DC2626';
+            }
+
+            const badgeEl = document.getElementById('qmBadge');
+            if (badgeEl) {
+                badgeEl.className = 'qm-badge ' + badgeClass;
+                badgeEl.textContent = badgeText;
+            }
+            const hintEl = document.getElementById('qmHintText');
+            if (hintEl) hintEl.textContent = hintText;
+
+            const recEl = document.getElementById('qmRecNote');
+            if (recEl) recEl.textContent = `Original Ratio: 1:${optMin} – 1:${optMax}`;
+
+            const pointerEl = document.getElementById('qmPointer');
+            if (pointerEl) {
+                pointerEl.style.left = clampPct(ratio).toFixed(2) + '%';
+                pointerEl.style.borderColor = borderColor;
+            }
+
+            document.querySelectorAll('#calcQualityMeter .qm-leg-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.q === qKey);
+            });
+        }
+
         function updateDilutionCalc() {
             const prodKey = document.getElementById('calcProduct').value;
             const prod = CALC_PRODUCTS[prodKey];
@@ -7041,13 +7391,15 @@
             const qty = isNaN(qtyRaw) || qtyRaw <= 0 ? 0 : qtyRaw;
             const packSize = document.getElementById('calcPackSize').value;
             const packLitres = parseFloat(packSize);
-            const ratio = parseInt(document.getElementById('calcRatio').value, 10) || prod.defaultRatio;
+            const ratioRaw = parseInt(document.getElementById('calcRatio').value, 10);
+            const ratio = Math.max(RATIO_SLIDER_MIN, Math.min(RATIO_SLIDER_MAX, isNaN(ratioRaw) ? prod.defaultRatio : ratioRaw));
             const packCostInput = document.getElementById('calcPackCost');
             const customPackRaw = packCostInput ? parseFloat(packCostInput.value) : NaN;
             const packSpec = prod.packs[packSize] || prod.packs['1'];
             const packCostPerUnit = (!isNaN(customPackRaw) && customPackRaw >= 0) ? customPackRaw : packSpec.packCost;
 
             document.getElementById('calcRatioText').textContent = '1:' + ratio;
+            updateQualityMeter(prod, ratio);
 
             // Total yield per 1 kg concentrate = (1 + ratio) litres
             const yieldPerKg = 1 + ratio;
@@ -7074,8 +7426,22 @@
                 }
             }
 
-            // Dynamic liquid costing from actual slab rate, ratio & salt
-            const rawChemPerLitre = yieldPerKg > 0 ? slabRate / yieldPerKg : 0;
+            // Editable concentrate price: use custom price if user edited it, else auto slab rate
+            const concPriceInput = document.getElementById('calcConcPrice');
+            let effectiveRate = slabRate;
+            let usingCustomRate = false;
+            if (isCustomConcPrice && concPriceInput) {
+                const customVal = parseFloat(concPriceInput.value);
+                if (!isNaN(customVal) && customVal > 0) {
+                    effectiveRate = customVal;
+                    usingCustomRate = true;
+                }
+            } else if (concPriceInput) {
+                concPriceInput.value = slabRate;
+            }
+
+            // Dynamic liquid costing from effective rate (custom or slab), ratio & salt
+            const rawChemPerLitre = yieldPerKg > 0 ? effectiveRate / yieldPerKg : 0;
             const saltCostPerLitre = yieldPerKg > 0 ? ((prod.saltPerKg / 1000) * SALT_RATE_PER_KG) / yieldPerKg : 0;
             const liquidCostPerLitre = rawChemPerLitre + saltCostPerLitre;
 
@@ -7083,7 +7449,7 @@
             const saltCostPerUnit = saltCostPerLitre * packLitres;
             const dynamicUnitCost = chemCostPerUnit + saltCostPerUnit + packCostPerUnit;
 
-            const concCost = concentrateKg * slabRate;
+            const concCost = concentrateKg * effectiveRate;
             const saltCostTotal = (saltGramsTotal / 1000) * SALT_RATE_PER_KG;
             const totalUnits = packLitres > 0 ? Math.floor(totalLitres / packLitres) : 0;
 
@@ -7101,7 +7467,7 @@
             document.getElementById('resTotalLitres').textContent = totalLitres.toFixed(1).replace(/\.0$/, '') + ' L';
             document.getElementById('resBottlesCount').textContent = totalUnits.toLocaleString('en-IN') + ' ' + packLabel;
             document.getElementById('resConcentrateKg').textContent = concentrateKg.toFixed(2).replace(/\.00$/, '') + ' Kg';
-            document.getElementById('resSlabRate').textContent = 'Slab Rate: ₹' + slabRate + '/kg';
+            document.getElementById('resSlabRate').textContent = (usingCustomRate ? 'Custom Rate: ₹' : 'Slab Rate: ₹') + effectiveRate + '/kg';
             document.getElementById('resWaterLitres').textContent = waterLitres.toFixed(1).replace(/\.0$/, '') + ' L';
             document.getElementById('resWaterType').textContent = prod.waterSpec;
             document.getElementById('resSaltGrams').textContent = saltGramsTotal >= 1000
@@ -7143,7 +7509,7 @@
 
             document.getElementById('calcNoteText').innerHTML = '<i class="fas fa-info-circle" style="color: var(--logo-cyan);"></i> ' + prod.note;
 
-            const waMsg = `Hello Khushali Chemicals, mujhe ${prod.name} (${totalLitres.toFixed(1).replace(/\.0$/, '')} Litres / ${totalUnits} ${packLabel}) banana hai. Concentrate required: ${concentrateKg.toFixed(2)} Kg (1:${ratio} ratio). Please rate & dispatch details bhejein.`;
+            const waMsg = `Hello Khushali Chemicals, mujhe ${prod.name} (${totalLitres.toFixed(1).replace(/\.0$/, '')} Litres / ${totalUnits} ${packLabel}) banana hai. Concentrate required: ${concentrateKg.toFixed(2)} Kg (1:${ratio} ratio, @ ₹${effectiveRate}/kg${usingCustomRate ? ' custom' : ''}). Please rate & dispatch details bhejein.`;
             document.getElementById('calcWaBtn').href = 'https://wa.me/918905878950?text=' + encodeURIComponent(waMsg);
 
             if (!PREFERS_REDUCED_MOTION && window.__calcReady) {
